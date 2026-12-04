@@ -1,0 +1,82 @@
+{
+  "_id": "deodap.in.search-mangalsutra",
+  "startUrl": [
+    "https://deodap.in/pages/search?q=mangalsutra&page=[1-4]"
+  ],
+  "selectors": [
+    {
+      "id": "product_list",
+      "type": "SelectorElement",
+      "parentSelectors": [
+        "_root"
+      ],
+      "selector": "ul.wizzy-search-results-list li.wizzy-result-product",
+      "multiple": true,
+      "delay": 4000
+    },
+    {
+      "id": "product_links",
+      "type": "SelectorLink",
+      "parentSelectors": [
+        "product_list"
+      ],
+      "selector": "ul.wizzy-search-results-list li.wizzy-result-product a.card__content[href*='/products/']",
+      "multiple": false
+    },
+    {
+      "id": "product_name",
+      "type": "SelectorText",
+      "parentSelectors": [
+        "product_links"
+      ],
+      "selector": ".product__info-container .product__title h1",
+      "multiple": false
+    },
+    {
+      "id": "product_sku",
+      "type": "SelectorText",
+      "parentSelectors": [
+        "product_links"
+      ],
+      "selector": ".product__info-container .pmi__item .pmi__value--strong",
+      "multiple": false
+    },
+    {
+      "id": "product_price",
+      "type": "SelectorText",
+      "parentSelectors": [
+        "product_links"
+      ],
+      "selector": ".product__info-container .price--large .sale-price",
+      "multiple": false
+    },
+    {
+      "id": "product_description",
+      "type": "SelectorText",
+      "parentSelectors": [
+        "product_links"
+      ],
+      "selector": ".product__info-container .nw-pdp-description.rte",
+      "multiple": false
+    },
+    {
+      "id": "product_images",
+      "type": "SelectorImage",
+      "parentSelectors": [
+        "product_links"
+      ],
+      "selector": "ul.product__media-list li.product__media-item img",
+      "multiple": true
+    },
+    {
+      "id": "product_url",
+      "type": "SelectorElementAttribute",
+      "parentSelectors": [
+        "product_links"
+      ],
+      "selector": "link[rel=\"canonical\"]",
+      "multiple": false,
+      "extractAttribute": "href"
+    }
+  ]
+}

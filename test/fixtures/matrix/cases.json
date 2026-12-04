@@ -1,0 +1,935 @@
+{
+  "$comment": [
+    "Phase 6 fixture library: every page the quality report scores, with ground truth written down by a person.",
+    "Truth comes from what the page visibly shows (real pages: read with the site's own markup and checked against the card / product text on 2026-09-16; synthetic pages: the values they were written with), never from the engine's output.",
+    "Fields: a value = must equal; null = must stay empty (reading anything is a false positive); an omitted field is not scored. Strings compare after whitespace / case normalisation; {\"contains\": s} and {\"startsWith\": s} are allowed for long names.",
+    "Images are compared by file stem (the photo's name without size tokens or query), so two size variants of one photo count as a duplicate, not as two photos.",
+    "kind is decided the way the side panel decides it: product page by its own signals, else a listing when two or more product rows are found, else a guessed product when a name and images exist, else none."
+  ],
+  "cases": [
+    {
+      "id": "amazon-product",
+      "source": "real",
+      "file": "../pages/amazon-product.html",
+      "url": "https://www.amazon.in/MEENAZ-Mangalsutra-Gold-Stylish-Black/dp/B0BMXPKG62",
+      "siteClass": "Amazon-like marketplace",
+      "scenarios": [
+        "no JSON-LD",
+        "sale + MRP",
+        "thumbnail upgrade",
+        "recommendations"
+      ],
+      "expect": {
+        "kind": "product",
+        "fields": {
+          "name": {
+            "startsWith": "MEENAZ Mangalsutra For Women Stylish Girls"
+          },
+          "sku": "B0BMXPKG62",
+          "price": 249,
+          "mrp": 1500,
+          "currency": "INR",
+          "brand": "MEENAZ"
+        },
+        "images": {
+          "stems": [
+            "31dzbxiu-1l",
+            "41bwbwcne4l",
+            "41keo8exx6l",
+            "51n2rwqt+bl",
+            "41nx1y3mhfl",
+            "41qiwcdltol",
+            "51cn6oautil"
+          ],
+          "main": "31dzbxiu-1l"
+        },
+        "truthNote": "name #productTitle, price #corePrice_feature_div, M.R.P struck-out ₹1,500, brand from the 'Visit the MEENAZ Store' byline, ASIN from the details table, photos = the 7 gallery thumbnails"
+      }
+    },
+    {
+      "id": "amazon-listing",
+      "source": "real",
+      "file": "../pages/amazon-listing.html",
+      "url": "https://www.amazon.in/s?k=mangalsutra",
+      "siteClass": "Amazon-like marketplace",
+      "scenarios": [
+        "search listing",
+        "sponsored exclusion",
+        "sale + MRP",
+        "scrambled/utility classes"
+      ],
+      "expect": {
+        "kind": "listing",
+        "listing": {
+          "productCount": 48,
+          "mustNotInclude": [
+            "/sspa/"
+          ],
+          "nextPages": 1,
+          "rows": [
+            {
+              "urlContains": "/dp/B0BMXPKG62",
+              "name": {
+                "contains": "Mangalsutra For Women Stylish Girls"
+              },
+              "sku": "B0BMXPKG62",
+              "price": 249,
+              "mrp": 1500,
+              "currency": "INR",
+              "brand": "MEENAZ",
+              "image": "710xqzfgu4l"
+            },
+            {
+              "urlContains": "/dp/B0H3C27SKN",
+              "name": {
+                "contains": "Harishree Enterprise Trendy Office Wear Short Mangalsutra"
+              },
+              "sku": "B0H3C27SKN",
+              "price": 139,
+              "mrp": 499,
+              "currency": "INR",
+              "brand": "Generic",
+              "image": "61t95btrvyl"
+            },
+            {
+              "urlContains": "/dp/B0F99DXKL2",
+              "name": {
+                "contains": "Black Beaded Mangalsutra Pendant Set"
+              },
+              "sku": "B0F99DXKL2",
+              "price": 539,
+              "mrp": 1498,
+              "currency": "INR",
+              "brand": "Rubans",
+              "image": "51jjxdhqeol"
+            },
+            {
+              "urlContains": "/dp/B014RXAQ40",
+              "name": {
+                "contains": "American Diamond Gold Plated Mangalsutra Pendant"
+              },
+              "sku": "B014RXAQ40",
+              "price": 246,
+              "mrp": 2999,
+              "currency": "INR",
+              "brand": "YouBella",
+              "image": "61r2v5j0nfl"
+            }
+          ]
+        },
+        "truthNote": "48 organic result cards (data-component-type s-search-result without /sspa/ links); rows read from the card's brand line, title, .a-price and M.R.P text"
+      }
+    },
+    {
+      "id": "flipkart-product",
+      "source": "real",
+      "file": "../pages/flipkart-product.html",
+      "url": "https://www.flipkart.com/bhanu-diam-brass-mangalsutra/p/itmb55e911afc6c6?pid=MNGH3Z6Y4NHGMUEB",
+      "siteClass": "Flipkart-like marketplace",
+      "scenarios": [
+        "JSON-LD",
+        "scrambled classes",
+        "sale + MRP",
+        "recommendations",
+        "duplicate images"
+      ],
+      "expect": {
+        "kind": "product",
+        "fields": {
+          "name": "bhanu diam brass mangalsutra Brass Mangalsutra",
+          "sku": "MNGH3Z6Y4NHGMUEB",
+          "price": 178,
+          "mrp": 499,
+          "currency": "INR",
+          "brand": "bhanu diam",
+          "category": "mangalsutra_tanmaniya"
+        },
+        "images": {
+          "stems": [
+            "-original-imahgf9fkju5gznb"
+          ],
+          "main": "-original-imahgf9fkju5gznb"
+        },
+        "truthNote": "top-level JSON-LD Product; the page holds one product photo (the 80x80 strip is 'similar products')"
+      }
+    },
+    {
+      "id": "flipkart-listing",
+      "source": "real",
+      "file": "../pages/flipkart-listing.html",
+      "url": "https://www.flipkart.com/search?q=mangalsutra",
+      "siteClass": "Flipkart-like marketplace",
+      "scenarios": [
+        "search listing (grid)",
+        "ItemList of child Products",
+        "scrambled classes",
+        "sale + MRP",
+        "data-id cards"
+      ],
+      "expect": {
+        "kind": "listing",
+        "listing": {
+          "productCount": 40,
+          "nextPages": 1,
+          "rows": [
+            {
+              "urlContains": "pid=MNGHKS9AKPEXPMBX",
+              "name": {
+                "startsWith": "Teardrop-shaped | Light Pink Pandant | Traditional Mang"
+              },
+              "sku": "MNGHKS9AKPEXPMBX",
+              "price": 167,
+              "mrp": 999,
+              "currency": "INR",
+              "brand": "LALA LUXURY",
+              "image": "jm-1-lala-luxury-original-imahmgptad4ckysy"
+            },
+            {
+              "urlContains": "pid=MNGH8GFM97UGYYGG",
+              "name": {
+                "startsWith": "New Trending Brass Gold-Plated Mangalsutra For Women"
+              },
+              "sku": "MNGH8GFM97UGYYGG",
+              "price": 200,
+              "mrp": 699,
+              "currency": "INR",
+              "brand": "samp"
+            },
+            {
+              "urlContains": "pid=MNGHHJ2VCBZNAUG9",
+              "name": {
+                "startsWith": "Traditional 1 Gram Gold Plated in Long Mangalsutra Fanc"
+              },
+              "sku": "MNGHHJ2VCBZNAUG9",
+              "price": 416,
+              "mrp": 599,
+              "currency": "INR",
+              "brand": "bluezign jewellery"
+            },
+            {
+              "urlContains": "pid=MNGH747K9BJZZURW",
+              "name": {
+                "startsWith": "Bestseller Brass Mangalsutra"
+              },
+              "sku": "MNGH747K9BJZZURW",
+              "price": 222,
+              "mrp": 799,
+              "currency": "INR",
+              "brand": "woyra"
+            }
+          ]
+        },
+        "truthNote": "40 data-id cards; each card reads 'brand, title, ₹price ₹MRP NN% off'"
+      }
+    },
+    {
+      "id": "flipkart-mobiles",
+      "source": "real",
+      "file": "../pages/flipkart-mobiles.html",
+      "url": "https://www.flipkart.com/search?q=mobiles",
+      "siteClass": "Flipkart-like marketplace",
+      "scenarios": [
+        "search listing (list layout)",
+        "scrambled classes",
+        "secondary offers (exchange / bank)"
+      ],
+      "expect": {
+        "kind": "listing",
+        "listing": {
+          "productCount": 24,
+          "nextPages": 1,
+          "rows": [
+            {
+              "urlContains": "pid=MOBHKHPYQGCAAKFW",
+              "name": "Ai+ Nova 2 5G (Black, 128 GB)",
+              "sku": "MOBHKHPYQGCAAKFW",
+              "price": 14999,
+              "mrp": null,
+              "currency": "INR"
+            },
+            {
+              "urlContains": "pid=MOBHKHPYZFF8KUPC",
+              "name": "Ai+ Pulse 2 (Blue, 64 GB)",
+              "sku": "MOBHKHPYZFF8KUPC",
+              "price": 10999,
+              "mrp": null,
+              "currency": "INR"
+            },
+            {
+              "urlContains": "pid=MOBHKHPYQHGDVRTG",
+              "name": "Ai+ Pulse 2 (Purple, 64 GB)",
+              "sku": "MOBHKHPYQHGDVRTG",
+              "price": 10999,
+              "mrp": null,
+              "currency": "INR"
+            },
+            {
+              "urlContains": "pid=MOBH3EU6GHNGZBSM",
+              "name": "HMD 105 Dual Sim Keypad Phone with Built-in UPI App, Wireless FM Radio",
+              "sku": "MOBH3EU6GHNGZBSM",
+              "price": 1065,
+              "mrp": 1499,
+              "currency": "INR"
+            }
+          ]
+        },
+        "truthNote": "24 data-id rows; 'Upto ₹11,700 Off on Exchange' is an offer, not a list price"
+      }
+    },
+    {
+      "id": "decathlon-product",
+      "source": "real",
+      "file": "../pages/decathlon-product.html",
+      "url": "https://www.decathlon.in/p/8772946/men-s-mountain-hiking-fleece-jacket-mh100-half-zip-grey",
+      "siteClass": "Decathlon-like dynamic catalog",
+      "scenarios": [
+        "JSON-LD",
+        "breadcrumb category",
+        "sale + MRP",
+        "recommendations",
+        "colour variants"
+      ],
+      "expect": {
+        "kind": "product",
+        "fields": {
+          "name": "Men’s mountain hiking fleece jacket, MH100 Half Zip - Grey",
+          "sku": "8772946",
+          "price": 499,
+          "mrp": 799,
+          "currency": "INR",
+          "brand": "QUECHUA",
+          "category": "Fleeces & Pullovers"
+        },
+        "images": {
+          "stems": [
+            "p2607215",
+            "p2802089",
+            "p2802090",
+            "p2802088",
+            "p2327626",
+            "p2327625"
+          ],
+          "main": "p2607215"
+        },
+        "truthNote": "JSON-LD Product lists the 6 product photos; BreadcrumbList ends at 'Fleeces & Pullovers' (the product is not in it); MRP ₹799 struck out"
+      }
+    },
+    {
+      "id": "decathlon-listing",
+      "source": "real",
+      "file": "../pages/decathlon-listing.html",
+      "url": "https://www.decathlon.in/search?query=jacket",
+      "siteClass": "Decathlon-like dynamic catalog",
+      "scenarios": [
+        "search listing",
+        "utility classes",
+        "sale + MRP",
+        "infinite scroll (60 rows already rendered)",
+        "sticker images"
+      ],
+      "expect": {
+        "kind": "listing",
+        "listing": {
+          "productCount": 60,
+          "nextPages": 0,
+          "rows": [
+            {
+              "urlContains": "/p/8772946/",
+              "name": {
+                "contains": "Men’s mountain hiking fleece jacket, MH100 Half Zip - Grey"
+              },
+              "price": 499,
+              "mrp": 799,
+              "currency": "INR",
+              "brand": "Quechua",
+              "image": "men-s-mountain-hiking-fleece-jacket-mh100-half-zip-grey"
+            },
+            {
+              "urlContains": "/p/8573829/",
+              "name": {
+                "contains": "Men Packable Puffer Jacket for Trekking - MT100 -5°C Black"
+              },
+              "price": 1999,
+              "mrp": 4199,
+              "currency": "INR",
+              "brand": "Forclaz"
+            },
+            {
+              "urlContains": "/p/8379578/",
+              "name": {
+                "contains": "Men Fitness Tracksuit Jacket with Moisture Management FJA 100"
+              },
+              "price": 699,
+              "mrp": 2299,
+              "currency": "INR",
+              "brand": "Domyos"
+            },
+            {
+              "urlContains": "/p/8641932/",
+              "name": {
+                "contains": "Waterproof Winter Hiking Jacket Comfortable Upto-10°C - NH500 Warm Black"
+              },
+              "price": 3299,
+              "mrp": 4999,
+              "currency": "INR",
+              "brand": "Quechua"
+            }
+          ]
+        },
+        "truthNote": "60 distinct /p/<id>/ products rendered in the saved DOM; cards read 'brand, title, ₹price NN% off MRP ₹…'"
+      }
+    },
+    {
+      "id": "shopify-product",
+      "source": "synthetic",
+      "file": "shopify-product.html",
+      "url": "https://aurum-jewels.example/products/pearl-drop-earrings?variant=4455",
+      "siteClass": "Shopify store (jewellery)",
+      "scenarios": [
+        "JSON-LD",
+        "embedded product JSON",
+        "variants",
+        "sale + MRP",
+        "srcset",
+        "duplicate images",
+        "recommendations"
+      ],
+      "expect": {
+        "kind": "product",
+        "fields": {
+          "name": "Pearl Drop Earrings",
+          "sku": "AUR-ER-01",
+          "price": 2499,
+          "mrp": 3299,
+          "currency": "INR",
+          "brand": "Aurum",
+          "category": "Earrings"
+        },
+        "images": {
+          "stems": [
+            "pearl-drop-1",
+            "pearl-drop-2",
+            "pearl-drop-3"
+          ],
+          "main": "pearl-drop-1",
+          "mustExclude": [
+            "gold-hoop-1",
+            "ruby-stud-1",
+            "aurum-logo",
+            "payment-icons"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopify-collection",
+      "source": "synthetic",
+      "file": "shopify-collection.html",
+      "url": "https://aurum-jewels.example/collections/earrings",
+      "siteClass": "Shopify store (jewellery)",
+      "scenarios": [
+        "ItemList",
+        "lazy images",
+        "srcset",
+        "sale + MRP",
+        "pagination",
+        "recommendations (recently viewed drawer)"
+      ],
+      "expect": {
+        "kind": "listing",
+        "listing": {
+          "productCount": 4,
+          "mustNotInclude": [
+            "diamond-solitaire-ring"
+          ],
+          "nextPages": 1,
+          "rows": [
+            {
+              "urlContains": "/products/pearl-drop-earrings",
+              "name": "Pearl Drop Earrings",
+              "price": 2499,
+              "mrp": 3299,
+              "currency": "INR",
+              "image": "pearl-drop-1",
+              "brand": null
+            },
+            {
+              "urlContains": "/products/gold-hoop-earrings",
+              "name": "Gold Hoop Earrings",
+              "price": 1899,
+              "mrp": null,
+              "currency": "INR",
+              "image": "gold-hoop-1",
+              "brand": null
+            },
+            {
+              "urlContains": "/products/ruby-stud-earrings",
+              "name": "Ruby Stud Earrings",
+              "price": 3499,
+              "mrp": 4199,
+              "currency": "INR",
+              "image": "ruby-stud-1",
+              "brand": null
+            },
+            {
+              "urlContains": "/products/emerald-jhumka",
+              "name": "Emerald Jhumka",
+              "price": 5250,
+              "mrp": null,
+              "currency": "INR",
+              "image": "emerald-jhumka-1",
+              "brand": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "woo-product",
+      "source": "synthetic",
+      "file": "woo-product.html",
+      "url": "https://hallmark-co.example/product/silver-twist-bangle/",
+      "siteClass": "WooCommerce store (jewellery)",
+      "scenarios": [
+        "sale + MRP",
+        "multiple currencies (GBP)",
+        "gallery variants",
+        "missing JSON-LD",
+        "recommendations"
+      ],
+      "expect": {
+        "kind": "product",
+        "fields": {
+          "name": "Silver Twist Bangle",
+          "sku": "HC-BG-204",
+          "price": 64,
+          "mrp": 85,
+          "currency": "GBP",
+          "brand": null,
+          "category": "Bangles"
+        },
+        "images": {
+          "stems": [
+            "twist-bangle-1",
+            "twist-bangle-2"
+          ],
+          "main": "twist-bangle-1",
+          "mustExclude": [
+            "rope-bracelet",
+            "logo"
+          ]
+        }
+      }
+    },
+    {
+      "id": "woo-shop",
+      "source": "synthetic",
+      "file": "woo-shop.html",
+      "url": "https://hallmark-co.example/product-category/jewellery/bangles/",
+      "siteClass": "WooCommerce store (jewellery)",
+      "scenarios": [
+        "WooCommerce loop",
+        "sale + MRP",
+        "multiple currencies (GBP)",
+        "missing price"
+      ],
+      "expect": {
+        "kind": "listing",
+        "listing": {
+          "productCount": 3,
+          "nextPages": 1,
+          "rows": [
+            {
+              "urlContains": "/product/silver-twist-bangle",
+              "name": "Silver Twist Bangle",
+              "price": 64,
+              "mrp": 85,
+              "currency": "GBP",
+              "image": "twist-bangle-1",
+              "brand": null
+            },
+            {
+              "urlContains": "/product/hammered-cuff",
+              "name": "Hammered Cuff",
+              "price": 120,
+              "mrp": null,
+              "currency": "GBP",
+              "image": "hammered-cuff",
+              "brand": null
+            },
+            {
+              "urlContains": "/product/bespoke-gold-kada",
+              "name": "Bespoke Gold Kada",
+              "price": null,
+              "mrp": null,
+              "image": "gold-kada",
+              "brand": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ikea-product",
+      "source": "synthetic",
+      "file": "ikea-product.html",
+      "url": "https://homestore.example/de/en/p/billy-bookcase-white-00263850/",
+      "siteClass": "IKEA-like retail catalog",
+      "scenarios": [
+        "JSON-LD",
+        "multiple currencies (EUR)",
+        "variants",
+        "duplicate images (?f= sizes)",
+        "recommendations",
+        "breadcrumb category"
+      ],
+      "expect": {
+        "kind": "product",
+        "fields": {
+          "name": "BILLY Bookcase, white, 80x28x202 cm",
+          "sku": "002.638.50",
+          "price": 59.99,
+          "mrp": null,
+          "currency": "EUR",
+          "brand": "Home Store",
+          "category": "Bookcases"
+        },
+        "images": {
+          "stems": [
+            "billy-bookcase-white__0625599_pe692385_s5",
+            "billy-bookcase-white__0394564_pe561387_s5",
+            "billy-bookcase-white__0851277_pe725299_s5"
+          ],
+          "main": "billy-bookcase-white__0625599_pe692385_s5",
+          "mustExclude": [
+            "oxberg",
+            "billy-height-extension",
+            "black-brown",
+            "oak-effect",
+            "logo"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ikea-category",
+      "source": "synthetic",
+      "file": "ikea-category.html",
+      "url": "https://homestore.example/de/en/cat/bookcases-10382/",
+      "siteClass": "IKEA-like retail catalog",
+      "scenarios": [
+        "no JSON-LD",
+        "data-* product cards",
+        "multiple currencies (EUR, symbol after amount)",
+        "sale + MRP",
+        "Load More"
+      ],
+      "expect": {
+        "kind": "listing",
+        "listing": {
+          "productCount": 3,
+          "nextPages": 0,
+          "loadMore": true,
+          "rows": [
+            {
+              "urlContains": "billy-bookcase-white-00263850",
+              "name": {
+                "contains": "Bookcase, white, 80x28x202 cm"
+              },
+              "sku": "00263850",
+              "price": 59.99,
+              "mrp": null,
+              "currency": "EUR",
+              "image": "billy-bookcase-white__0625599_pe692385_s5",
+              "brand": null
+            },
+            {
+              "urlContains": "hemnes-bookcase-white-stain-10452608",
+              "name": {
+                "contains": "Bookcase, white stain, 90x197 cm"
+              },
+              "sku": "10452608",
+              "price": 129,
+              "mrp": 149,
+              "currency": "EUR",
+              "brand": null
+            },
+            {
+              "urlContains": "kallax-shelving-unit-white-90275814",
+              "name": {
+                "contains": "Shelving unit, white, 77x147 cm"
+              },
+              "sku": "90275814",
+              "price": 79.99,
+              "mrp": null,
+              "currency": "EUR",
+              "brand": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "react-product",
+      "source": "synthetic",
+      "file": "react-product.html",
+      "url": "https://zevar.example/products/kundan-choker-necklace",
+      "siteClass": "custom React store (jewellery)",
+      "scenarios": [
+        "no JSON-LD",
+        "scrambled classes",
+        "data-* attributes",
+        "semantic labels (SKU:)",
+        "sale + MRP",
+        "lazy images",
+        "recommendations (recently viewed)"
+      ],
+      "expect": {
+        "kind": "product",
+        "fields": {
+          "name": "Kundan Choker Necklace",
+          "sku": "ZS-NK-2291",
+          "price": 2450,
+          "mrp": 3100,
+          "currency": "INR",
+          "brand": null,
+          "category": null
+        },
+        "images": {
+          "stems": [
+            "kundan-choker-front",
+            "kundan-choker-side",
+            "kundan-choker-model"
+          ],
+          "main": "kundan-choker-front",
+          "mustExclude": [
+            "temple-jhumka",
+            "logo"
+          ]
+        }
+      }
+    },
+    {
+      "id": "react-teach-listing",
+      "source": "synthetic",
+      "file": "../../../extension-harness/teach-shop/shop.html",
+      "url": "http://localhost:8123/extension-harness/teach-shop/shop.html?category=rings",
+      "siteClass": "custom React store, taught by the user",
+      "scenarios": [
+        "scrambled classes",
+        "no JSON-LD",
+        "user-assisted site profile",
+        "pagination"
+      ],
+      "profile": {
+        "host": "localhost",
+        "selectors": {
+          "productList": "body > main:nth-of-type(1) > div:nth-of-type(1) > div",
+          "productLinks": "body > main:nth-of-type(1) > div:nth-of-type(1) > div a[href]",
+          "nextPage": "body > main:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)"
+        },
+        "productUrlPatterns": [
+          "^https?://localhost:8123/extension-harness/teach-shop/item/"
+        ]
+      },
+      "expect": {
+        "kind": "listing",
+        "listing": {
+          "productCount": 3,
+          "nextPages": 1,
+          "rows": [
+            {
+              "urlContains": "1001-alpha-ring",
+              "name": "Alpha Ring",
+              "price": 1299,
+              "mrp": 1999,
+              "currency": "INR",
+              "image": "alpha",
+              "brand": null
+            },
+            {
+              "urlContains": "1002-beta-ring",
+              "name": "Beta Ring",
+              "price": 899,
+              "mrp": null,
+              "currency": "INR",
+              "image": "beta",
+              "brand": null
+            },
+            {
+              "urlContains": "1003-gamma-ring",
+              "name": "Gamma Ring",
+              "price": 499,
+              "mrp": null,
+              "currency": "INR",
+              "image": "gamma",
+              "brand": null
+            }
+          ]
+        },
+        "truthNote": "the profile is the one the real-extension click-through saved (selectors exactly as picked)"
+      }
+    },
+    {
+      "id": "react-teach-product",
+      "source": "synthetic",
+      "file": "../../../extension-harness/teach-shop/item/1002-beta-ring.html",
+      "url": "http://localhost:8123/extension-harness/teach-shop/item/1002-beta-ring.html",
+      "siteClass": "custom React store, taught by the user",
+      "scenarios": [
+        "scrambled classes",
+        "no JSON-LD",
+        "user-assisted site profile (taught on another product)",
+        "recommendations"
+      ],
+      "profile": {
+        "host": "localhost",
+        "selectors": {
+          "name": "body > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+          "price": "body > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "galleryImages": "body > main:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1) > li img"
+        },
+        "productUrlPatterns": [
+          "^https?://localhost:8123/extension-harness/teach-shop/item/"
+        ]
+      },
+      "expect": {
+        "kind": "product",
+        "fields": {
+          "name": "Beta Ring",
+          "price": 899,
+          "mrp": null,
+          "currency": "INR"
+        },
+        "images": {
+          "stems": [
+            "beta-1",
+            "beta-2",
+            "beta-3"
+          ],
+          "main": "beta-1",
+          "mustExclude": [
+            "other"
+          ]
+        }
+      }
+    },
+    {
+      "id": "jewellery-set",
+      "source": "synthetic",
+      "file": "jewellery-set.html",
+      "url": "https://meerajewels.example/products/bridal-polki-necklace-set",
+      "siteClass": "independent jewellery store",
+      "scenarios": [
+        "JSON-LD",
+        "missing SKU",
+        "multiple currencies (USD)",
+        "picture/source srcset",
+        "videos",
+        "recommendations"
+      ],
+      "expect": {
+        "kind": "product",
+        "fields": {
+          "name": "Bridal Polki Necklace Set",
+          "sku": null,
+          "price": 1290,
+          "mrp": null,
+          "currency": "USD",
+          "brand": "Meera Fine Jewels"
+        },
+        "images": {
+          "stems": [
+            "polki-set-1",
+            "polki-set-2",
+            "polki-set-3"
+          ],
+          "main": "polki-set-1",
+          "mustExclude": [
+            "maang-tikka"
+          ]
+        },
+        "videos": 1
+      }
+    },
+    {
+      "id": "magento-product",
+      "source": "synthetic",
+      "file": "magento-product.html",
+      "url": "https://southerngems.example/opal-halo-ring.html",
+      "siteClass": "Magento 2 store (jewellery)",
+      "scenarios": [
+        "platform adapter",
+        "multiple currencies (AUD)",
+        "sale + MRP",
+        "gallery JSON",
+        "duplicate images (cache paths)",
+        "recommendations (upsell)"
+      ],
+      "expect": {
+        "kind": "product",
+        "fields": {
+          "name": "Opal Halo Ring",
+          "sku": "SG-RG-OPAL-07",
+          "price": 749,
+          "mrp": 899,
+          "currency": "AUD"
+        },
+        "images": {
+          "stems": [
+            "opal-halo-ring-1",
+            "opal-halo-ring-2"
+          ],
+          "main": "opal-halo-ring-1",
+          "mustExclude": [
+            "sapphire-studs"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bigcommerce-product",
+      "source": "synthetic",
+      "file": "bigcommerce-product.html",
+      "url": "https://lumenjewelry.example/moonstone-pendant/",
+      "siteClass": "BigCommerce store (jewellery)",
+      "scenarios": [
+        "platform adapter",
+        "multiple currencies (USD)",
+        "sale + MRP (RRP)",
+        "thumbnail vs full size",
+        "recommendations (related tab)"
+      ],
+      "expect": {
+        "kind": "product",
+        "fields": {
+          "name": "Moonstone Pendant",
+          "sku": "LJ-PD-MOON",
+          "price": 145,
+          "mrp": 180,
+          "currency": "USD",
+          "brand": "Lumen",
+          "category": "Pendants"
+        },
+        "images": {
+          "stems": [
+            "moonstone-pendant-1__12345.1700000000",
+            "moonstone-pendant-2__12346.1700000000"
+          ],
+          "main": "moonstone-pendant-1__12345.1700000000",
+          "mustExclude": [
+            "opal-pendant"
+          ]
+        }
+      }
+    }
+  ],
+  "coverageElsewhere": {
+    "infinite scroll": "extension/e2e (local dynamic shop) and the Decathlon live check in docs/06",
+    "Load More": "extension/e2e (local dynamic shop); detection in test/dynamic.test.ts",
+    "SPA navigation": "extension/e2e (local dynamic shop)",
+    "broken images": "test/crawler.test.ts (the CLI downloads and validates files; the extension keeps URLs only)",
+    "export correctness": "gate 6 in the quality report, over every record read from these fixtures",
+    "JSON-LD ProductGroup": "test/variants.test.ts (group fields, hasVariant variants); no real shop page in the library yet"
+  }
+}

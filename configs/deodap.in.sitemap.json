@@ -1,0 +1,35 @@
+{
+  "$comment": "deodap.in — sitemap-based discovery for everything mangalsutra, plain HTTP only. The Wizzy search page needs a headless browser, which the site rate-limits (HTTP 429 on the second navigation on 2026-09-06). Shopify's product sitemaps (sitemap.xml -> sitemap_products_N.xml, robots-allowed, with <image:title>) list every product, so we filter entries whose URL or image title contains mangal/magal (typo variants seen in handles) and fetch only those product pages. Run with --append to merge into the existing output/deodap.in folder.",
+  "site": {
+    "name": "deodap.in",
+    "startUrls": [],
+    "sitemapUrls": ["https://deodap.in/sitemap.xml"],
+    "sitemapChildFilter": "sitemap_products_",
+    "sitemapFilter": "manga?l|magal",
+    "sitemapMaxChildren": 40,
+    "allowedHosts": ["deodap.in"],
+    "platform": "shopify",
+    "productUrlPatterns": ["^https://deodap\\.in/products/[^/?#]+"],
+    "listingUrlPatterns": ["^https://deodap\\.in/collections/mangalsutra-1$"],
+    "excludeUrlPatterns": ["/search(?:\\?|$)", "sort_by=", "filter\\.", "/account", "/cart", "/checkout", "/policies/", "/blogs/", "-[a-f0-9]{8}-remote$", "_pos=", "_fid=", "_ss="],
+    "extraTrackingParams": ["_psq", "_kx"],
+    "keepParams": ["page"],
+    "productIdentityIgnoredParams": ["variant", "view", "sort", "sort_by", "page"],
+    "selectors": {
+      "productLinks": "ul#product-grid li.grid__item a.card__content[href*='/products/']",
+      "name": ".product__info-container .product__title h1",
+      "sku": ".product__info-container .pmi__item .pmi__value--strong",
+      "price": ".product__info-container .price--large .sale-price",
+      "description": ".product__info-container .nw-pdp-description.rte",
+      "gallery": "ul.product__media-list",
+      "galleryImages": "ul.product__media-list li.product__media-item img"
+    },
+    "shopify": { "useProductJsonEndpoint": true }
+  },
+  "limits": { "maxProducts": 200, "maxPages": 250, "maxDepth": 1, "maxRequests": 2500, "maxImagesPerProduct": 12 },
+  "politeness": { "requestDelayMs": 3000, "jitterMs": 1500, "concurrency": 1, "respectRobots": true, "timeoutMs": 45000 },
+  "retry": { "maxRetries": 2, "backoffMs": 8000, "maxBackoffMs": 90000, "stopOn403After": 1, "stopOn429After": 2 },
+  "images": { "download": true, "upgradeThumbnails": true, "excludePatterns": ["/files/view\\.png", "DeoDap_Wholesale", "/files/\\d+\\.\\d+(?:_[a-f0-9-]+)?(?:_\\d+x)?\\.(?:jpe?g|png|webp)"], "minBytes": 2048 },
+  "render": { "mode": "http" },
+  "output": { "dir": "output", "checkpointEvery": 5 }
+}

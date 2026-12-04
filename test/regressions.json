@@ -1,0 +1,533 @@
+{
+ "$comment": "Quality gate 7: every bug found so far, with the test that would catch it again. The quality report and test/quality.test.ts fail when a named test is missing from its file. Add a line here with every bug fix.",
+ "regressions": [
+  {
+   "bug": "A search page embedding its results as JSON-LD Products inside an ItemList was shown as one product",
+   "fixedIn": "0.7.0",
+   "file": "test/evidence.test.ts",
+   "test": "Flipkart search embeds Products inside an ItemList: a search listing, not a product"
+  },
+  {
+   "bug": "ItemList child Products counted as the page's own product",
+   "fixedIn": "0.8.0",
+   "file": "test/evidence.test.ts",
+   "test": "ItemList children do not count as a top-level Product; a Product in @graph or mainEntity does"
+  },
+  {
+   "bug": "Listing rows had URLs but no name or price on scrambled-class cards",
+   "fixedIn": "0.7.0",
+   "file": "test/pages.test.ts",
+   "test": "search page (grid layout) is a listing of 40 cards, not a product"
+  },
+  {
+   "bug": "'Add to Compare' glued to the product name on Flipkart list layout",
+   "fixedIn": "0.7.0",
+   "file": "test/pages.test.ts",
+   "test": "search page (list layout, \"Add to Compare\" glued to the link text) still gives clean names"
+  },
+  {
+   "bug": "Amazon product: struck-out MRP read as the price; empty first price element",
+   "fixedIn": "0.7.0",
+   "file": "test/evidence.test.ts",
+   "test": "Amazon product: selector evidence for name and price; struck-out MRP 1500 never becomes the price"
+  },
+  {
+   "bug": "Amazon gallery kept 40 px thumbnails",
+   "fixedIn": "0.7.0",
+   "file": "test/pages.test.ts",
+   "test": "product page: name, deal price (not the struck-out MRP), gallery thumbnails upgraded to originals"
+  },
+  {
+   "bug": "Decathlon listing showed the 'clearance' sticker as the product photo",
+   "fixedIn": "0.7.0",
+   "file": "test/pages.test.ts",
+   "test": "search page: product cards with the product photo, not the \"clearance\" sticker"
+  },
+  {
+   "bug": "Sponsored Amazon cards (/sspa/ links) became rows",
+   "fixedIn": "0.7.0",
+   "file": "test/pages.test.ts",
+   "test": "search page: 48 organic cards with name, price, ASIN and image; sponsored ones skipped; next page found"
+  },
+  {
+   "bug": "'Model number' text read as a SKU by the label reader",
+   "fixedIn": "0.8.0",
+   "file": "test/evidence.test.ts",
+   "test": "generic markup: a struck-out amount is the MRP, the plain amount is the price; a \"SKU:\" label is read"
+  },
+  {
+   "bug": "An MRP equal to or below the price was kept",
+   "fixedIn": "0.8.0",
+   "file": "test/evidence.test.ts",
+   "test": "an \"MRP\" that is not above the price is dropped"
+  },
+  {
+   "bug": "Recently-viewed / related photos entered the gallery (id and data-testid blocks were not recognised)",
+   "fixedIn": "0.8.1",
+   "file": "test/images.test.ts",
+   "test": "skips images inside related / recommended / recently-viewed blocks and stickers, keeps the product block"
+  },
+  {
+   "bug": "Gallery order flipped by scoring; the shop's main photo was not first",
+   "fixedIn": "0.8.1",
+   "file": "test/images.test.ts",
+   "test": "keeps the highest-resolution variant per image, orders gallery first and classifies types"
+  },
+  {
+   "bug": "A throwing platform adapter broke the whole page",
+   "fixedIn": "0.8.2",
+   "file": "test/adapters.test.ts",
+   "test": "a throwing adapter is reported and skipped; the page is still read generically"
+  },
+  {
+   "bug": "A relative <img src=\"x.jpg\"> earned 'URL carries the handle' from the product page's own folder",
+   "fixedIn": "0.8.2",
+   "file": "test/adapters.test.ts",
+   "test": "reads sku, price vs RRP, brand, category, description and the full-size gallery URLs"
+  },
+  {
+   "bug": "Listing cards took the first currency amount, so a struck-out list price or 'More Buying Choices' could become the price",
+   "fixedIn": "0.8.3",
+   "file": "test/cards.test.ts",
+   "test": "takes the current price when the shop prints the list price first"
+  },
+  {
+   "bug": "A 'Load more reviews' button or a pagination link was treated as a load-more control",
+   "fixedIn": "0.8.3",
+   "file": "test/dynamic.test.ts",
+   "test": "does not treat a pagination link as a \"load more\" button"
+  },
+  {
+   "bug": "amazon.com (and other Amazon domains) got no config",
+   "fixedIn": "0.8.3",
+   "file": "test/siteconfig.test.ts",
+   "test": "gives the Amazon selectors on every country domain"
+  },
+  {
+   "bug": "Single-page shops: the panel kept showing the previous page after history.pushState",
+   "fixedIn": "0.8.3",
+   "file": "extension/e2e/dynamic.cjs",
+   "test": "SPA navigation: the panel follows history.pushState"
+  },
+  {
+   "bug": "Infinite-scroll listings showed only the first rows",
+   "fixedIn": "0.8.3",
+   "file": "extension/e2e/dynamic.cjs",
+   "test": "infinite scroll: rows grow with scroll rounds"
+  },
+  {
+   "bug": "A picked price <span> became the bare rule 'span'",
+   "fixedIn": "0.9.0",
+   "file": "test/profile.test.ts",
+   "test": "never reduces a picked value to a bare common tag that only happened to come first"
+  },
+  {
+   "bug": "Inferred product URL rule dropped the port",
+   "fixedIn": "0.9.0",
+   "file": "test/profile.test.ts",
+   "test": "keeps the port in URL patterns, since they are tested against the full URL"
+  },
+  {
+   "bug": "An unrecognised listing was offered only product rules to teach",
+   "fixedIn": "0.9.0",
+   "file": "extension/e2e/teach.cjs",
+   "test": "unrecognised listing offers the Product card rule"
+  },
+  {
+   "bug": "Amazon search-card photos (._AC_UL960_FMwebp_QL65_) were not recognised as one photo, and Flipkart served one photo twice from mirror hosts",
+   "fixedIn": "1.0.0",
+   "file": "test/images.test.ts",
+   "test": "one photo from a marketplace CDN is one photo: Amazon card tokens with lower-case parts, Flipkart mirror hosts"
+  },
+  {
+   "bug": "Amazon product pages gave no SKU (ASIN) and no brand",
+   "fixedIn": "1.0.0",
+   "file": "test/pages.test.ts",
+   "test": "product page: name, deal price (not the struck-out MRP), gallery thumbnails upgraded to originals"
+  },
+  {
+   "bug": "WooCommerce card prices were not read: the currency symbol and the number sit in separate elements",
+   "fixedIn": "1.0.0",
+   "file": "test/cards.test.ts",
+   "test": "reads a price whose symbol and number sit in separate elements (WooCommerce)"
+  },
+  {
+   "bug": "Amounts with the currency after the number (59.99€) were not read, and A$ was read as US dollars",
+   "fixedIn": "1.0.0",
+   "file": "test/cards.test.ts",
+   "test": "reads amounts written with the currency after the number, and A$ as Australian dollars"
+  },
+  {
+   "bug": "Flipkart cards lost the list price: it is styled with scrambled classes, only the discount percentage identifies it",
+   "fixedIn": "1.0.0",
+   "file": "test/cards.test.ts",
+   "test": "takes the amount after the price as the list price only when the stated discount matches (scrambled classes)"
+  },
+  {
+   "bug": "WooCommerce shop pages gave 8 rows for 3 products: add-to-basket links became rows and trailing slashes duplicated products",
+   "fixedIn": "1.0.0",
+   "file": "test/adapters.test.ts",
+   "test": "add-to-basket links are not products, and each product is one row with its sale price"
+  },
+  {
+   "bug": "The breadcrumb category skipped the last crumb even when the trail ends at the category (Decathlon)",
+   "fixedIn": "1.0.0",
+   "file": "test/evidence.test.ts",
+   "test": "Decathlon product: brand from JSON-LD, MRP from the \"MRP\" label, category from breadcrumbs"
+  },
+  {
+   "bug": "The Decathlon gallery rule matched every Decathlon image on the page: swatches, logos and recommendations",
+   "fixedIn": "1.0.0",
+   "file": "test/pages.test.ts",
+   "test": "product page: JSON-LD fields and CDN gallery"
+  },
+  {
+   "bug": "A price named only by data-testid (hashed classes) was not read, and the currency came from the wrong element",
+   "fixedIn": "1.0.0",
+   "file": "test/evidence.test.ts",
+   "test": "reads the price named by data-testid, with its own currency, and keeps the struck-out MRP apart"
+  },
+  {
+   "bug": "A listing whose cards carry only a product-id data attribute (no ItemList, no URL patterns) gave no rows",
+   "fixedIn": "1.0.0",
+   "file": "test/cards.test.ts",
+   "test": "each data-product-number card becomes a row with its id, EUR price and previous price"
+  },
+  {
+   "bug": "When structured data named only the main photo, the rest of the gallery was never looked for",
+   "fixedIn": "1.0.0",
+   "file": "test/images.test.ts",
+   "test": "keeps the gallery photos named like the known photo, and not the \"complete the look\" product"
+  },
+  {
+   "bug": "A \"Load more\" listing: presses must add rows and leave other buttons alone",
+   "fixedIn": "0.8.3",
+   "file": "extension/e2e/dynamic.cjs",
+   "test": "load more: rows grow with button presses, reviews button untouched"
+  },
+  {
+   "bug": "Rules taught on one page must also apply to the pages a run opens in background tabs",
+   "fixedIn": "0.9.0",
+   "file": "extension/e2e/teach.cjs",
+   "test": "a run uses the saved profile in background tabs"
+  },
+  {
+   "bug": "The brand printed on listing cards was not read (Amazon, Flipkart, Decathlon cards)",
+   "fixedIn": "1.0.1",
+   "file": "test/pages.test.ts",
+   "test": "reads the printed brand line of every card that has one, and nothing on cards without one"
+  },
+  {
+   "bug": "A card label, range name or button could be taken for a brand",
+   "fixedIn": "1.0.1",
+   "file": "test/cards.test.ts",
+   "test": "never takes a label, a product name, a range name or a button for a brand"
+  },
+  {
+   "bug": "Pages could only be counted from the current page; a range such as pages 5 to 12 could not be chosen, and the page count was unknown",
+   "fixedIn": "1.1.0",
+   "file": "test/pagination.test.ts",
+   "test": "Flipkart: page numbers in the address and the shop's own \"Page 1 of 333\""
+  },
+  {
+   "bug": "Amazon's last page is printed without a link, so the page count came out too low",
+   "fixedIn": "1.1.0",
+   "file": "test/pagination.test.ts",
+   "test": "Amazon: the last page is printed without a link (\"1 2 3 … 7\")"
+  },
+  {
+   "bug": "Page 1 of a /page/N/ listing must be the listing's own address",
+   "fixedIn": "1.1.0",
+   "file": "test/pagination.test.ts",
+   "test": "a /page/N/ path (WordPress, WooCommerce)"
+  },
+  {
+   "bug": "A page range on a shop with next links only must leave out the pages before the range",
+   "fixedIn": "1.1.0",
+   "file": "extension/e2e/pages.cjs",
+   "test": "page range by next links: pages 2 to 3, page 1 left out"
+  },
+  {
+   "bug": "A page range on an app whose pager is buttons without addresses",
+   "fixedIn": "1.1.0",
+   "file": "extension/e2e/pages.cjs",
+   "test": "page range by the shop's buttons: pages 2 to 4 of an app without page addresses"
+  },
+  {
+   "bug": "A card whose name ends in a digit next to its price (\"Item 1\" beside \"₹101\", \"Pack of 2 ₹499\") was given that digit as its price",
+   "fixedIn": "1.1.1",
+   "file": "test/cards.test.ts",
+   "test": "never reads a number at the end of a name as the price"
+  },
+  {
+   "bug": "Moving to another website kept the previous website's products in the list without saying so",
+   "fixedIn": "1.1.1",
+   "file": "extension/e2e/list.cjs",
+   "test": "another website: the list offers to clear it, and clearing asks first"
+  },
+  {
+   "bug": "A run on another website silently added its products to the previous website's list",
+   "fixedIn": "1.1.1",
+   "file": "extension/e2e/list.cjs",
+   "test": "starting on another website asks: Clear and start leaves only this website"
+  },
+  {
+   "bug": "Re-generate gave no sign that the page was read again",
+   "fixedIn": "1.1.1",
+   "file": "extension/e2e/list.cjs",
+   "test": "Re-generate reads the page again and says so"
+  },
+  {
+   "bug": "Files inside the images & videos ZIP showed \"30-12-1899\" as their date in Windows (every entry carried the zip format's placeholder date)",
+   "fixedIn": "1.2.2",
+   "file": "test/zip.test.ts",
+   "test": "writes the download time into every header, so Windows no longer shows 30-12-1899"
+  },
+  {
+   "bug": "deodap.in search page (Wizzy search app): \"No product and no product links found\" because the site's built-in product selector only fits collection grids",
+   "fixedIn": "1.3.0",
+   "file": "test/search-listing.test.ts",
+   "test": "falls back to the page’s own product links when the site rule fits nothing (a landing page)"
+  },
+  {
+   "bug": "Product cards in a hidden mobile menu (deodap.in 'new launch') were read as part of the listing",
+   "fixedIn": "1.3.0",
+   "file": "test/search-listing.test.ts",
+   "test": "takes the search results, not the menu or header products"
+  },
+  {
+   "bug": "Search-app cards: every name read from a wrong image alt text, and the quick-view button icon taken as the product photo",
+   "fixedIn": "1.3.0",
+   "file": "test/search-listing.test.ts",
+   "test": "takes the name from the card, the photo from the product link, never the quick-view icon"
+  },
+  {
+   "bug": "A page whose products are drawn a few seconds after loading (search apps, filters) showed \"No product…\" instead of reading again",
+   "fixedIn": "1.3.0",
+   "file": "extension/e2e/table.cjs",
+   "test": "products drawn after the page has loaded are read once they appear"
+  },
+  {
+   "bug": "IKEA India listing: a list container named '…--compare-enabled' made every card amount count as struck out, so the card's bank offer (Spend ₹10,000 …) became the list price",
+   "fixedIn": "1.9.0",
+   "file": "test/cards.test.ts",
+   "test": "IKEA India search page: every card keeps its price and gets no list price"
+  },
+  {
+   "bug": "Decathlon India product page: the struck-out price of a 'bought together' bundle (₹597, was ₹1,097) was read as the product's MRP",
+   "fixedIn": "1.9.0",
+   "file": "test/evidence.test.ts",
+   "test": "Decathlon India: the MRP is the product's, not the bundle's"
+  },
+  {
+   "bug": "Myntra: every page address (?p=2, ?p=3 …) shows page 1's products, so a page range never got past page 1; the run now turns pages with the shop's Next button when an address page brings mostly products already seen (Myntra mixes a few changing sponsored products into each load)",
+   "fixedIn": "1.9.0",
+   "file": "extension/e2e/pages.cjs",
+   "test": "a shop whose page addresses all show page 1 (Myntra): the run turns pages with its Next control"
+  },
+  {
+   "bug": "Myntra product pages gave one photo (the JSON-LD's) and no MRP; the gallery and MRP are in window.__myx.pdpData",
+   "fixedIn": "1.9.0",
+   "file": "test/myntra.test.ts",
+   "test": "a product page gives all six photos at full size, the MRP and the stock from the page data"
+  },
+  {
+   "bug": "Myntra listings were paged by address (?p=2), which shows page 1 again; the bundled config now pages with the Next button",
+   "fixedIn": "1.9.0",
+   "file": "test/myntra.test.ts",
+   "test": "a listing is paged with its Next button, and every card gives its product, price and MRP"
+  },
+  {
+   "bug": "A page address that came back empty (products drawn later) ended the run at page 1 although the shop listed more pages",
+   "fixedIn": "1.9.0",
+   "file": "extension/e2e/pages.cjs",
+   "test": "a page address that comes back empty while the shop lists more pages: the run turns pages with its Next control"
+  },
+  {
+   "bug": "Myntra: pressing Next in a hidden tab of the collapsed Scraping group did nothing until the user opened the group; button paging now runs in a small visible window",
+   "fixedIn": "1.9.0",
+   "file": "extension/e2e/pages.cjs",
+   "test": "a shop whose page addresses all show page 1 (Myntra): the run turns pages with its Next control"
+  },
+  {
+   "bug": "Flipkart (Oct 2026): product names ended in \"...more\" because the heading (config name selector h1) is cut short; the name now comes from the JSON-LD Product",
+   "fixedIn": "1.10.0",
+   "file": "test/flipkart.test.ts",
+   "test": "the whole name, not the heading cut short with \"...more\""
+  },
+  {
+   "bug": "Flipkart (Oct 2026): the MRP was empty on product rows; it is only in the page data (\"ppd\": fsp / mrp), read by the flipkart adapter when fsp is the page's price",
+   "fixedIn": "1.10.0",
+   "file": "test/flipkart.test.ts",
+   "test": "the MRP from the page data, for the product the page sells"
+  },
+  {
+   "bug": "A shop's own MRP (page data) was dropped when the same amount was also struck out beside another price on the page; that bundle rule now applies only to an MRP read from that markup",
+   "fixedIn": "1.10.0",
+   "file": "test/flipkart.test.ts",
+   "test": "the page data MRP is kept when the same amount is also struck out beside another price on the page"
+  },
+  {
+   "bug": "Nykaa: the MRP was empty on product rows; it is only in the page state (dataLayer.product mrp / offerPrice), read by the nykaa adapter when the id is the page's and offerPrice is the page's price",
+   "fixedIn": "1.10.0",
+   "file": "test/nykaa-meesho.test.ts",
+   "test": "the MRP from the page data of the product the page shows"
+  },
+  {
+   "bug": "Meesho: the MRP was empty on product rows; the struck-out price is the supplier's original_price in __NEXT_DATA__, read by the meesho adapter when the supplier's price is the page's price",
+   "fixedIn": "1.10.0",
+   "file": "test/nykaa-meesho.test.ts",
+   "test": "the MRP is the struck-out price the shop shows (the supplier's original price)"
+  },
+  {
+   "bug": "Meesho: Full rows took the seller's page title (\"plen_blue\") instead of the catalogue name the listing card shows; a product read from a Meesho listing now keeps the card's name (withCardName)",
+   "fixedIn": "1.10.0",
+   "file": "test/nykaa-meesho.test.ts",
+   "test": "a product read from a Meesho listing keeps the card's catalogue name; other shops keep the page's name"
+  },
+  {
+   "bug": "Listings built from plain <div> cards (Tata CLiQ, Nike, The Souled Store, Purplle, Snapdeal, Lenskart) were read as one bogus \"product page\": the products are now found as the page's repeated cards",
+   "fixedIn": "1.10.0",
+   "file": "test/generic-cards.test.ts",
+   "test": "every card gives its product, name, price and photo"
+  },
+  {
+   "bug": "Snapdeal: the struck-out price was taken as the price, since \"Rs.  224\" has two spaces after the currency mark; names carried the whole card text",
+   "fixedIn": "1.10.0",
+   "file": "test/generic-cards.test.ts",
+   "test": "every card gives its product, name, price and photo"
+  },
+  {
+   "bug": "Lenskart: cards had no photo (the link itself carries the product id, so it was taken as the card) and names began with \"View\"",
+   "fixedIn": "1.10.0",
+   "file": "test/generic-cards.test.ts",
+   "test": "every card gives its product, name, price and photo"
+  },
+  {
+   "bug": "FirstCry: one product of 20 (ids on three status strips per card), no photos (links marked role=\"button\") and no prices (the rupee is an icon font; the amount is in the aria-label)",
+   "fixedIn": "1.10.0",
+   "file": "test/generic-cards.test.ts",
+   "test": "every card gives its product, name, price and photo"
+  },
+  {
+   "bug": "Bewakoof: 3 products of 36, since every card sits in a <div> of its own and id cards were grouped by their parent",
+   "fixedIn": "1.10.0",
+   "file": "test/generic-cards.test.ts",
+   "test": "every card gives its product, name, price and photo"
+  },
+  {
+   "bug": "Mamaearth: 6 products of 16, since the page's ItemList names only the first cards of the grid",
+   "fixedIn": "1.10.0",
+   "file": "test/generic-cards.test.ts",
+   "test": "an ItemList naming only the first cards of the grid gives way to the grid (Mamaearth: 6 of 16)"
+  },
+  {
+   "bug": "Purplle Full: every product opened a generic page (\"Purplle.com: Buy Cosmetic Products…\"), since the address came from the ItemList (/<slug>) and not from the card's link (/product/<slug>)",
+   "fixedIn": "1.10.0",
+   "file": "test/generic-cards.test.ts",
+   "test": "a product listed under another address than its card links to is read from the card's own link (Purplle: /<slug> → /product/<slug>)"
+  },
+  {
+   "bug": "Bewakoof product pages: the price of a recommended product's card (its \"product-card\" section was taken as the product region), the MRP dropped (\"₹699\" and \"41% OFF\" read as \"₹69941\"), and the name \"Buy … Online at Bewakoof\"",
+   "fixedIn": "1.10.0",
+   "file": "test/generic-product-pages.test.ts",
+   "test": "the product's own price and MRP, not a recommended product's card; the name without \\\"Buy … Online at …\\\""
+  },
+  {
+   "bug": "The Souled Store product pages: names \"Buy <name> Online\"",
+   "fixedIn": "1.10.0",
+   "file": "test/generic-product-pages.test.ts",
+   "test": "a page title \"Buy <name> Online\" gives the name"
+  },
+  {
+   "bug": "Shops that draw their product cards a few seconds after loading (Tata CLiQ, Purplle, The Souled Store) stayed one guessed \"Product page\" when the panel read them early",
+   "fixedIn": "1.10.1",
+   "file": "extension/e2e/dynamic.cjs",
+   "test": "a page that draws its products late is read again, not left as one product"
+  },
+  {
+   "bug": "Tata CLiQ: half the listing rows without a photo (photos load only when on screen; a jump to the bottom skips them)",
+   "fixedIn": "1.10.1",
+   "file": "extension/e2e/dynamic.cjs",
+   "test": "scrolling a screen at a time loads photos that appear only on screen"
+  },
+  {
+   "bug": "FirstCry product pages: \"Bonfino 185 cm\" for 18.5 cm (the JSON-LD drops dots) and no MRP",
+   "fixedIn": "1.10.1",
+   "file": "test/shop-configs.test.ts",
+   "test": "FirstCry: the name from the heading (its JSON-LD drops the dots), the MRP beside \"MRP:\""
+  },
+  {
+   "bug": "Mamaearth: ₹449 without MRP where the page shows ₹382 with M.R.P. ₹449 (a discount app the store data does not know)",
+   "fixedIn": "1.10.1",
+   "file": "test/shop-configs.test.ts",
+   "test": "Mamaearth: the price and MRP the page shows (a discount app), not the store data"
+  },
+  {
+   "bug": "Mamaearth: listings and Full runs read the store's feeds (collection products.json, product .js): every price undiscounted, MRP equal to the price",
+   "fixedIn": "1.10.1",
+   "file": "test/shop-configs.test.ts",
+   "test": "Mamaearth: a collection is read from its cards, not from the store's collection feed"
+  },
+  {
+   "bug": "Nike India: names with the subtitle run in, the model as the brand, 2 photos (the gallery is only in the page state and CSS); read by the nykaafashion adapter",
+   "fixedIn": "1.10.1",
+   "file": "test/shop-configs.test.ts",
+   "test": "Nike India: the name without the subtitle run in, and the 8 gallery photos at full size"
+  },
+  {
+   "bug": "Bewakoof product pages: the recommended products' photos among the product's",
+   "fixedIn": "1.10.1",
+   "file": "test/shop-configs.test.ts",
+   "test": "Bewakoof: the product's own photos only, not the recommended products'"
+  },
+  {
+   "bug": "The Souled Store: card names ending in \"Online\" (the photo's alt text)",
+   "fixedIn": "1.10.1",
+   "file": "test/shop-configs.test.ts",
+   "test": "The Souled Store: card names without the \"Online\" of the photo text"
+  },
+  {
+   "bug": "Full runs on Tata CLiQ, The Souled Store and FirstCry read the HTML shell (the site's title and logo) as the product once their product address patterns were known: the pages are now read in a tab unless the HTML has a price",
+   "fixedIn": "1.10.1",
+   "file": "test/shop-configs.test.ts",
+   "test": "a page a script builds is left to a tab: its HTML is a shell with the site title and no price (Tata CLiQ)"
+  },
+  {
+   "bug": "Nike India Full runs (no tab): 0 photos and a wrong brand",
+   "fixedIn": "1.10.1",
+   "file": "test/shop-configs.test.ts",
+   "test": "Nike India from its HTML alone: name, brand, price and the 8 photos from the page state"
+  },
+  {
+   "bug": "Nike India: \"Men's Shoes\" as the whole name where the subtitle is only the kind (Air Jordan 12 Retro \"Fireside\")",
+   "fixedIn": "1.10.1",
+   "file": "test/shop-configs.test.ts",
+   "test": "Nike India: a subtitle that is only the kind (Men's Shoes) follows the title"
+  },
+  {
+   "bug": "NoBroker: 10 \"Recently added\" cards read instead of the 51 results, whose cards carry the listing id as their own id and \"Nearby:\" links",
+   "fixedIn": "unreleased",
+   "file": "test/cards.test.ts",
+   "test": "the results are read, not the strip above them"
+  },
+  {
+   "bug": "NoBroker: every name was \"Explore Nearby\", a link to a section of the listing's own page",
+   "fixedIn": "unreleased",
+   "file": "test/cards.test.ts",
+   "test": "the name is the title, not the link to a section of the page (\"Explore Nearby\")"
+  },
+  {
+   "bug": "NoBroker: \"₹ 1.5 Lacs\" read as 1.5",
+   "fixedIn": "unreleased",
+   "file": "test/cards.test.ts",
+   "test": "reads lakh and crore amounts in full"
+  },
+  {
+   "bug": "NoBroker: \"₹ 1.50 L\" in the results read as 1.5",
+   "fixedIn": "unreleased",
+   "file": "test/cards.test.ts",
+   "test": "reads a bare \"L\" as lakh only after decimals"
+  }
+ ]
+}

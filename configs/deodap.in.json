@@ -1,0 +1,34 @@
+{
+  "$comment": "deodap.in — Shopify store (Dawn-based theme, Judge.me reviews, Wizzy search app). This config crawls the server-rendered, robots-allowed Mangalsutra collection with plain HTTP. Derived from inspection on 2026-09-06: JSON-LD Product + BreadcrumbList on product pages, JSON-LD ItemList on collections, /products/<handle>.json returns original images (up to 4438px). robots.txt disallows /search, sort_by and filter URLs; those are excluded below (for the crawler; the extension still reads a search page the user has open: its Wizzy results are in productLinks, 1.3.0). The site is behind Cloudflare: keep the delay generous and let the crawler stop on any challenge/403.",
+  "site": {
+    "name": "deodap.in",
+    "startUrls": ["https://deodap.in/collections/mangalsutra-1"],
+    "allowedHosts": ["deodap.in"],
+    "platform": "shopify",
+    "productUrlPatterns": ["^https://deodap\\.in/products/[^/?#]+"],
+    "listingUrlPatterns": ["^https://deodap\\.in/collections/mangalsutra-1(?:\\?page=\\d+)?$"],
+    "excludeUrlPatterns": ["/search(?:\\?|$)", "sort_by=", "filter\\.", "/account", "/cart", "/checkout", "/policies/", "/blogs/", "-[a-f0-9]{8}-remote$", "_pos=", "_fid=", "_ss="],
+    "extraTrackingParams": ["_psq", "_kx"],
+    "keepParams": ["page"],
+    "productIdentityIgnoredParams": ["variant", "view", "sort", "sort_by", "page"],
+    "selectors": {
+      "productList": "ul#product-grid li.grid__item, ul.wizzy-search-results-list li.wizzy-result-product",
+      "productLinks": "ul#product-grid li.grid__item a.card__content[href*='/products/'], ul.wizzy-search-results-list li.wizzy-result-product .card__inner a[href*='/products/']",
+      "nextPage": "a.pagination__item--next, link[rel='next']",
+      "name": ".product__info-container .product__title h1",
+      "sku": ".product__info-container .pmi__item .pmi__value--strong",
+      "price": ".product__info-container .price--large .sale-price",
+      "description": ".product__info-container .nw-pdp-description.rte",
+      "category": "",
+      "gallery": "ul.product__media-list",
+      "galleryImages": "ul.product__media-list li.product__media-item img"
+    },
+    "shopify": { "useProductJsonEndpoint": true }
+  },
+  "limits": { "maxProducts": 100, "maxPages": 60, "maxDepth": 1, "maxRequests": 1200, "maxImagesPerProduct": 12 },
+  "politeness": { "requestDelayMs": 3000, "jitterMs": 1500, "concurrency": 1, "respectRobots": true, "timeoutMs": 30000 },
+  "retry": { "maxRetries": 2, "backoffMs": 5000, "maxBackoffMs": 60000, "stopOn403After": 1, "stopOn429After": 2 },
+  "images": { "download": true, "upgradeThumbnails": true, "excludePatterns": ["/files/view\\.png", "DeoDap_Wholesale", "/files/\\d+\\.\\d+(?:_[a-f0-9-]+)?(?:_\\d+x)?\\.(?:jpe?g|png|webp)"], "minBytes": 2048 },
+  "render": { "mode": "http", "waitMs": 1500, "scrollRounds": 0, "loadMoreMaxClicks": 0 },
+  "output": { "dir": "output", "checkpointEvery": 10 }
+}

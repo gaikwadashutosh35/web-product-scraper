@@ -1,0 +1,24 @@
+{
+  "$comment": "snapdeal.com — inspected 2026-10-26 on /search?keyword=water bottle and a /product/<slug>/<id> product page. Listing cards are div.product-tuple-listing (38–40 on the first screen): the photo link and the title link (a.dp-widget-link) go to the product, 'Rs. 999' struck out (class strike) and 'Rs.  224' (two spaces) as the price; a few ad links outside the cards also lead to products, so the card is named. Product pages carry a JSON-LD Product (name, brand, price, SKU, 6–9 photos) and an MRP label.",
+  "site": {
+    "name": "snapdeal.com",
+    "startUrls": [
+      "https://www.snapdeal.com/search?keyword=water%20bottle"
+    ],
+    "allowedHosts": [
+      "www.snapdeal.com",
+      "snapdeal.com"
+    ],
+    "productUrlPatterns": [
+      "^https://www\\.snapdeal\\.com/product/[^/?#]+/\\d+"
+    ],
+    "listingUrlPatterns": [
+      "^https://www\\.snapdeal\\.com/search\\?",
+      "^https://www\\.snapdeal\\.com/products/"
+    ],
+    "selectors": {
+      "productList": ".product-tuple-listing",
+      "productLinks": ".product-tuple-listing a.dp-widget-link[href*='/product/']"
+    }
+  }
+}

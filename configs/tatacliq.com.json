@@ -1,0 +1,24 @@
+{
+  "$comment": "tatacliq.com — inspected 2026-10-26 on /search/?text=shoes and a /<slug>/p-mp<id> product page. Listings are drawn by a script a few seconds after loading, with plain <div> cards (no ItemList): 50 per page, each a link /<slug>/p-mp<digits> with photo, name, price and a struck-out MRP. Photos load only when the card is on screen, so the panel scrolls the page a screen at a time once before reading (readScrollSteps). Product pages carry a JSON-LD Product (name, brand, price, 5–8 photos); the MRP is read from its 'MRP' label.",
+  "site": {
+    "name": "tatacliq.com",
+    "startUrls": [
+      "https://www.tatacliq.com/search/?searchCategory=all&text=shoes"
+    ],
+    "allowedHosts": [
+      "www.tatacliq.com",
+      "tatacliq.com"
+    ],
+    "productUrlPatterns": [
+      "^https://www\\.tatacliq\\.com/[^/?#]+/p-mp\\d+"
+    ],
+    "listingUrlPatterns": [
+      "^https://www\\.tatacliq\\.com/search/",
+      "^https://www\\.tatacliq\\.com/[^/?#]+/c-msh"
+    ]
+  },
+  "render": {
+    "readScrollRounds": 1,
+    "readScrollSteps": true
+  }
+}

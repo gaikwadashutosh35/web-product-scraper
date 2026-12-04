@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Synthetic IKEA-style category page (Phase 6 fixture library). Scenarios: no JSON-LD ItemList, product cards
+     carrying data-product-number and data-price attributes, EUR prices written as "59.99€", one card on sale with a
+     previous price, a "Load more" button instead of page links. No site config, generic platform. -->
+<title>Bookcases - Home Store</title>
+</head>
+<body>
+<main class="plp-main">
+  <h1>Bookcases</h1>
+  <div class="plp-product-list__products" data-testid="plp-product-list">
+    <div class="plp-fragment-wrapper" data-testid="plp-product-card" data-product-number="00263850" data-price="59.99" data-currency="EUR">
+      <a href="https://homestore.example/de/en/p/billy-bookcase-white-00263850/" class="plp-product__image-link"><img class="plp-image" src="https://homestore.example/images/products/billy-bookcase-white__0625599_pe692385_s5.jpg?f=xxs" srcset="https://homestore.example/images/products/billy-bookcase-white__0625599_pe692385_s5.jpg?f=xxs 300w, https://homestore.example/images/products/billy-bookcase-white__0625599_pe692385_s5.jpg?f=xs 600w" alt="BILLY Bookcase, white, 80x28x202 cm"></a>
+      <div class="plp-price-module"><span class="plp-price-module__product-name">BILLY</span> <span class="plp-price-module__description">Bookcase, white, 80x28x202 cm</span>
+        <span class="plp-price" data-testid="price">59.99€</span></div>
+    </div>
+    <div class="plp-fragment-wrapper" data-testid="plp-product-card" data-product-number="10452608" data-price="129.00" data-currency="EUR">
+      <a href="https://homestore.example/de/en/p/hemnes-bookcase-white-stain-10452608/" class="plp-product__image-link"><img class="plp-image" src="https://homestore.example/images/products/hemnes-bookcase-white-stain__0805306_pe769483_s5.jpg?f=xxs" alt="HEMNES Bookcase, white stain, 90x197 cm"></a>
+      <div class="plp-price-module"><span class="plp-price-module__product-name">HEMNES</span> <span class="plp-price-module__description">Bookcase, white stain, 90x197 cm</span>
+        <span class="plp-price" data-testid="price">129.00€</span> <span class="plp-price plp-price--previous" data-testid="previous-price">Previous price: <del>149.00€</del></span></div>
+    </div>
+    <div class="plp-fragment-wrapper" data-testid="plp-product-card" data-product-number="90275814" data-price="79.99" data-currency="EUR">
+      <a href="https://homestore.example/de/en/p/kallax-shelving-unit-white-90275814/" class="plp-product__image-link"><img class="plp-image" src="https://homestore.example/images/products/kallax-shelving-unit-white__0644757_pe702939_s5.jpg?f=xxs" alt="KALLAX Shelving unit, white, 77x147 cm"></a>
+      <div class="plp-price-module"><span class="plp-price-module__product-name">KALLAX</span> <span class="plp-price-module__description">Shelving unit, white, 77x147 cm</span>
+        <span class="plp-price" data-testid="price">79.99€</span></div>
+    </div>
+  </div>
+  <div class="plp-catalog-bottom-container"><p>You've viewed 3 of 96 products</p><button type="button" class="plp-btn" aria-label="Show more products">Show more</button></div>
+</main>
+</body>
+</html>

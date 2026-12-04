@@ -1,0 +1,39 @@
+{
+  "$comment": "deodap.in — the /pages/search?q=mangalsutra page is rendered by the Wizzy search app (wizzyConfig.search.pagination.type = infinite_scroll, 20 results per page, 70 results on 2026-09-06 => pages 1-4). The raw HTML contains only skeletons, so the four result pages are rendered with Playwright (render.scope = listings); product pages are fetched with plain HTTP and parsed from JSON-LD + /products/<handle>.json. site.name is deodap.in so `run --append` merges into the same output folder as configs/deodap.in.json without re-downloading products already scraped.",
+  "site": {
+    "name": "deodap.in",
+    "startUrls": [
+      "https://deodap.in/pages/search?q=mangalsutra&page=1",
+      "https://deodap.in/pages/search?q=mangalsutra&page=2",
+      "https://deodap.in/pages/search?q=mangalsutra&page=3",
+      "https://deodap.in/pages/search?q=mangalsutra&page=4"
+    ],
+    "allowedHosts": ["deodap.in"],
+    "platform": "shopify",
+    "productUrlPatterns": ["^https://deodap\\.in/products/[^/?#]+"],
+    "listingUrlPatterns": ["^https://deodap\\.in/pages/search\\?"],
+    "excludeUrlPatterns": ["^https://deodap\\.in/search(?:\\?|$)", "sort_by=", "filter\\.", "/account", "/cart", "/checkout", "/policies/", "/blogs/", "/collections/", "-[a-f0-9]{8}-remote$", "_pos=", "_fid=", "_ss="],
+    "extraTrackingParams": ["_psq", "_kx"],
+    "keepParams": ["q", "page"],
+    "productIdentityIgnoredParams": ["variant", "view", "sort", "sort_by", "page"],
+    "selectors": {
+      "productList": "ul.wizzy-search-results-list li.wizzy-result-product",
+      "productLinks": "ul.wizzy-search-results-list li.wizzy-result-product a.card__content[href*='/products/']",
+      "nextPage": "",
+      "name": ".product__info-container .product__title h1",
+      "sku": ".product__info-container .pmi__item .pmi__value--strong",
+      "price": ".product__info-container .price--large .sale-price",
+      "description": ".product__info-container .nw-pdp-description.rte",
+      "category": "",
+      "gallery": "ul.product__media-list",
+      "galleryImages": "ul.product__media-list li.product__media-item img"
+    },
+    "shopify": { "useProductJsonEndpoint": true }
+  },
+  "limits": { "maxProducts": 150, "maxPages": 120, "maxDepth": 1, "maxRequests": 1500, "maxImagesPerProduct": 12 },
+  "politeness": { "requestDelayMs": 3000, "jitterMs": 1500, "concurrency": 1, "respectRobots": true, "timeoutMs": 45000 },
+  "retry": { "maxRetries": 2, "backoffMs": 8000, "maxBackoffMs": 90000, "stopOn403After": 1, "stopOn429After": 2 },
+  "images": { "download": true, "upgradeThumbnails": true, "excludePatterns": ["/files/view\\.png", "DeoDap_Wholesale", "/files/\\d+\\.\\d+(?:_[a-f0-9-]+)?(?:_\\d+x)?\\.(?:jpe?g|png|webp)"], "minBytes": 2048 },
+  "render": { "mode": "browser", "scope": "listings", "waitForSelector": "ul.wizzy-search-results-list li.wizzy-result-product a.card__content", "waitMs": 3000, "scrollRounds": 0, "loadMoreMaxClicks": 0 },
+  "output": { "dir": "output", "checkpointEvery": 5 }
+}

@@ -1,0 +1,24 @@
+{
+  "$comment": "mamaearth.in (Shopify) — inspected 2026-10-26 on /collections/face-wash and a /products/<handle> page. A discount app lowers the shown price (Sale price ₹382, M.R.P. ₹449) but the store's own data (collection feed, product JSON) still says ₹449 with no compare-at price, so the store's feeds are not used (useStoreFeeds off): listings are read from their cards, product pages from the shown hdt-price / hdt-compare-at-price (already discounted in the page's HTML). A collection shows 6 products a page; its 'Load more' is a link to ?page=2, …: the page range in step 2 reads them.",
+  "site": {
+    "name": "mamaearth.in",
+    "startUrls": [
+      "https://mamaearth.in/collections/face-wash"
+    ],
+    "allowedHosts": [
+      "mamaearth.in",
+      "www.mamaearth.in"
+    ],
+    "platform": "shopify",
+    "productUrlPatterns": [
+      "^https://mamaearth\\.in/products/[^/?#]+"
+    ],
+    "shopify": {
+      "useStoreFeeds": false
+    },
+    "selectors": {
+      "price": ".hdt-product__price hdt-price",
+      "mrp": ".hdt-product__price hdt-compare-at-price"
+    }
+  }
+}

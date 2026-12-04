@@ -1,0 +1,17 @@
+{
+  "$comment": "lenskart.com — inspected 2026-10-26 on /eyeglasses.html and a /<slug>.html product page. Listing cards are <article>s (70+ on the first screen) with the photo, an <h3> name, the price and a struck-out <s> MRP; the card's link (a[data-product-card-link]) carries the product id itself. Product addresses are /<slug>.html like the category pages, so the card is named rather than an address pattern. Product pages carry a JSON-LD Product (model name, brand, price, 8 photos) and the MRP struck out.",
+  "site": {
+    "name": "lenskart.com",
+    "startUrls": [
+      "https://www.lenskart.com/eyeglasses.html"
+    ],
+    "allowedHosts": [
+      "www.lenskart.com",
+      "lenskart.com"
+    ],
+    "selectors": {
+      "productList": "article",
+      "productLinks": "article a[data-product-card-link]"
+    }
+  }
+}

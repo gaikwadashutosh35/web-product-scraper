@@ -1,0 +1,25 @@
+{
+  "$comment": "firstcry.com — inspected 2026-10-26 on /search?q=toys and a /<brand>/<slug>/<id>/product-detail product page. Listing cards are div.list_block (20 per page); the page also has 'recently viewed' and 'new arrivals' sliders with product links, so the card is named. The ₹ is drawn by an icon font, the amounts are in aria-labels ('Sale price RS 699'). Product pages: the JSON-LD name drops the dots ('Bonfino 185 cm' for 18.5 cm), so the name is the <h1>; the MRP is '<del>1995</del>' beside 'MRP:' (no currency mark).",
+  "site": {
+    "name": "firstcry.com",
+    "startUrls": [
+      "https://www.firstcry.com/search?q=toys"
+    ],
+    "allowedHosts": [
+      "www.firstcry.com",
+      "firstcry.com"
+    ],
+    "productUrlPatterns": [
+      "^https://www\\.firstcry\\.com/[^/?#]+/[^/?#]+/\\d+/product-detail"
+    ],
+    "listingUrlPatterns": [
+      "^https://www\\.firstcry\\.com/search\\?"
+    ],
+    "selectors": {
+      "productList": ".list_block",
+      "productLinks": ".list_block .li_txt1 a",
+      "name": "h1",
+      "mrp": ".mProdprice del"
+    }
+  }
+}

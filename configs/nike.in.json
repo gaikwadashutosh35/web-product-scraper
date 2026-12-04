@@ -1,0 +1,23 @@
+{
+  "$comment": "nike.in (Nike India, on Nykaa Fashion's platform; nike.com/in redirects here) — inspected 2026-10-26 on /men/men-s-shoes/c/92564 and a /<slug>/p/<id> product page. Listing cards link /<slug>/p/<id> (36 per screen). Product pages: the JSON-LD Product runs the subtitle and the name together ('Air Jordan 1 Mid SE Nike Air Jordan 1 Mid SE Men's Shoes'), names the model as the brand and has one photo; the page HTML holds the gallery only as CSS. The nykaafashion adapter reads the page state (subTitle, categoryName, productMedia: 8 photos, mrp / sp). Left out: the og:image (a Nike banner, seo-title.jpg) and the JSON-LD's copy of photo 1 at another size (/tr:h-400,… in the path).",
+  "site": {
+    "name": "nike.in",
+    "startUrls": [
+      "https://www.nike.in/men/men-s-shoes/c/92564"
+    ],
+    "platform": "nykaafashion",
+    "allowedHosts": [
+      "www.nike.in",
+      "nike.in"
+    ],
+    "productUrlPatterns": [
+      "^https://www\\.nike\\.in/[^/?#]+/p/\\d+"
+    ]
+  },
+  "images": {
+    "excludePatterns": [
+      "seo-title",
+      "/tr:"
+    ]
+  }
+}

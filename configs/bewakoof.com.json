@@ -1,0 +1,21 @@
+{
+  "$comment": "bewakoof.com — inspected 2026-10-26 on /men-t-shirts and a /p/<slug> product page. Listing cards are section[data-productid] (18 on the first screen, 36 after scrolling), each in a <div> of its own, with name, price and MRP. Product pages have no JSON-LD Product: the name comes from the title ('Buy … Online at Bewakoof'), the price and MRP from data-testid current-price / mrp-price; the 'similar products' cards below use other test ids. The product's photos are the slides of [data-testid=main-swiper] (7, 1080 px); the page also shows every recommended product's photo.",
+  "site": {
+    "name": "bewakoof.com",
+    "startUrls": [
+      "https://www.bewakoof.com/men-t-shirts"
+    ],
+    "allowedHosts": [
+      "www.bewakoof.com",
+      "bewakoof.com"
+    ],
+    "productUrlPatterns": [
+      "^https://www\\.bewakoof\\.com/p/[^/?#]+"
+    ],
+    "selectors": {
+      "price": "[data-testid='current-price']",
+      "mrp": "[data-testid='mrp-price']",
+      "galleryImages": "[data-testid='main-swiper'] img"
+    }
+  }
+}

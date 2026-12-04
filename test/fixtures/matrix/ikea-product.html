@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Synthetic IKEA-style retail product (Phase 6 fixture library). Scenarios: JSON-LD Product with EUR, product ids
+     with dots, image URLs whose ?f= size parameter makes several variants of one photo, colour variants linking to
+     other products, a "Goes well with" recommendation strip with its own prices and photos, breadcrumb. -->
+<title>BILLY Bookcase, white, 80x28x202 cm - Home Store</title>
+<link rel="canonical" href="https://homestore.example/de/en/p/billy-bookcase-white-00263850/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "BILLY Bookcase, white, 80x28x202 cm",
+  "sku": "002.638.50",
+  "mpn": "00263850",
+  "brand": {"@type": "Brand", "name": "Home Store"},
+  "category": "Bookcases",
+  "description": "Adjustable shelves; adapt space between shelves according to your needs.",
+  "image": [
+    "https://homestore.example/images/products/billy-bookcase-white__0625599_pe692385_s5.jpg?f=xl",
+    "https://homestore.example/images/products/billy-bookcase-white__0394564_pe561387_s5.jpg?f=xl",
+    "https://homestore.example/images/products/billy-bookcase-white__0851277_pe725299_s5.jpg?f=xl"
+  ],
+  "offers": {"@type": "Offer", "price": "59.99", "priceCurrency": "EUR", "availability": "http://schema.org/InStock"}
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Products", "item": "https://homestore.example/de/en/cat/products-products/"},
+  {"@type": "ListItem", "position": 2, "name": "Storage & organisation", "item": "https://homestore.example/de/en/cat/storage-organisation-st001/"},
+  {"@type": "ListItem", "position": 3, "name": "Bookcases", "item": "https://homestore.example/de/en/cat/bookcases-10382/"}
+]}
+</script>
+</head>
+<body>
+<header class="hnf-header"><a href="/de/en/"><img src="https://homestore.example/static/logo.svg" alt="Home Store logo"></a></header>
+<main class="pip-main">
+  <div class="pip-product-gallery">
+    <span class="pip-media-grid__media-image"><img class="pip-image" src="https://homestore.example/images/products/billy-bookcase-white__0625599_pe692385_s5.jpg?f=s" srcset="https://homestore.example/images/products/billy-bookcase-white__0625599_pe692385_s5.jpg?f=xxs 80w, https://homestore.example/images/products/billy-bookcase-white__0625599_pe692385_s5.jpg?f=s 500w, https://homestore.example/images/products/billy-bookcase-white__0625599_pe692385_s5.jpg?f=xl 1400w" alt="BILLY Bookcase, white"></span>
+    <span class="pip-media-grid__media-image"><img class="pip-image" src="https://homestore.example/images/products/billy-bookcase-white__0394564_pe561387_s5.jpg?f=s" srcset="https://homestore.example/images/products/billy-bookcase-white__0394564_pe561387_s5.jpg?f=s 500w, https://homestore.example/images/products/billy-bookcase-white__0394564_pe561387_s5.jpg?f=xl 1400w" alt="BILLY Bookcase, white, in a living room"></span>
+    <span class="pip-media-grid__media-image"><img class="pip-image" src="https://homestore.example/images/products/billy-bookcase-white__0851277_pe725299_s5.jpg?f=s" alt="BILLY Bookcase, white, measurements"></span>
+  </div>
+  <div class="pip-product-summary">
+    <h1 class="pip-header-section"><span class="pip-header-section__title--big">BILLY</span> <span class="pip-header-section__description-text">Bookcase, white, 80x28x202 cm</span></h1>
+    <div class="pip-price-package"><span class="pip-temp-price"><span class="pip-temp-price__integer">59</span><span class="pip-temp-price__separator">.</span><span class="pip-temp-price__decimal">99</span><span class="pip-temp-price__currency">€</span></span></div>
+    <span class="pip-product-identifier__value">002.638.50</span>
+    <div class="pip-product-variation">
+      <a href="/de/en/p/billy-bookcase-black-brown-40263848/" aria-label="Colour: black-brown"><img src="https://homestore.example/images/products/billy-bookcase-black-brown__0644262_pe702535_s5.jpg?f=xxxs" alt="black-brown"></a>
+      <a href="/de/en/p/billy-bookcase-oak-effect-80477326/" aria-label="Colour: oak effect"><img src="https://homestore.example/images/products/billy-bookcase-oak-effect__0876247_pe609718_s5.jpg?f=xxxs" alt="oak effect"></a>
+    </div>
+  </div>
+  <section class="pip-recommendations" data-testid="goes-well-with" aria-label="Goes well with">
+    <h2>Goes well with</h2>
+    <div class="plp-fragment-wrapper"><a href="/de/en/p/oxberg-door-white-40275822/"><img src="https://homestore.example/images/products/oxberg-door-white__0754698_pe748264_s5.jpg?f=xs" alt="OXBERG Door, white"></a><span class="pip-temp-price">35<span>.</span>00€</span></div>
+    <div class="plp-fragment-wrapper"><a href="/de/en/p/billy-height-extension-unit-white-50263843/"><img src="https://homestore.example/images/products/billy-height-extension-unit-white__0644270_pe702543_s5.jpg?f=xs" alt="BILLY Height extension unit"></a><span class="pip-temp-price">25<span>.</span>00€</span></div>
+  </section>
+</main>
+</body>
+</html>

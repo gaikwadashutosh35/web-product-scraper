@@ -1,0 +1,33 @@
+{
+  "$comment": "decathlon.in — inspected 2026-09-16 on /search?query=… and a /p/<id>/<slug> product page. Product pages have complete JSON-LD Product + og (name, sku, price INR, category, description, 6+ images on contents.mediadecathlon.com), so no field selectors are needed, and no gallery selector either: an img[src*=mediadecathlon.com] rule also caught the colour swatches, brand logos and recommendations on the page (found by the quality report, 2026-09-16). Search/category pages: 20 products per page, product links are /p/<digits>/…; there is no next link in the HTML — the page loads more on scroll and mirrors it in the URL as &page=N, which also works when opened directly. Decathlon allows personal browsing; keep the pause and the limits.",
+  "site": {
+    "name": "decathlon.in",
+    "startUrls": ["https://www.decathlon.in/search?query=jacket"],
+    "allowedHosts": ["www.decathlon.in", "decathlon.in"],
+    "platform": "generic",
+    "productUrlPatterns": ["^https://www\\.decathlon\\.in/p/\\d+/"],
+    "listingUrlPatterns": ["^https://www\\.decathlon\\.in/search\\?", "^https://www\\.decathlon\\.in/c/"],
+    "excludeUrlPatterns": ["/account", "/cart", "/checkout", "/store-locator", "/help", "/blog"],
+    "extraTrackingParams": ["utm_source", "utm_medium", "utm_campaign", "gclid"],
+    "keepParams": ["query", "page", "from", "inStock"],
+    "productIdentityIgnoredParams": ["page", "from", "query", "inStock", "variant", "size", "color"],
+    "selectors": {
+      "productList": "",
+      "productLinks": "a[href^='/p/'], a[href*='decathlon.in/p/']",
+      "nextPage": "a[rel='next']",
+      "name": "",
+      "sku": "",
+      "price": "",
+      "description": "",
+      "category": "",
+      "gallery": "",
+      "galleryImages": ""
+    }
+  },
+  "limits": { "maxProducts": 200, "maxPages": 10, "maxDepth": 1, "maxRequests": 400, "maxImagesPerProduct": 10 },
+  "politeness": { "requestDelayMs": 3000, "jitterMs": 1500, "concurrency": 1, "respectRobots": true, "timeoutMs": 30000 },
+  "retry": { "maxRetries": 2, "backoffMs": 5000, "maxBackoffMs": 60000, "stopOn403After": 1, "stopOn429After": 2 },
+  "images": { "download": true, "upgradeThumbnails": true, "genericScan": false, "excludePatterns": ["/logo", "/icon", "flag", "/payment", "app-store", "google-play"], "minBytes": 4096 },
+  "render": { "mode": "browser", "waitMs": 2500, "scrollRounds": 3, "loadMoreMaxClicks": 0 },
+  "output": { "dir": "output", "checkpointEvery": 10 }
+}

@@ -1,0 +1,22 @@
+{
+  "$comment": "myntra.com — inspected 2026-10-20 on /men-tshirts and a /<category>/<brand>/<slug>/<id>/buy product page. Listings render 50 cards per page (li.product-base: .product-brand, .product-product, .product-discountedPrice 'Rs. 593', .product-strike 'Rs. 2199') with a JSON-LD ItemList of only 10. The pager is 'Page N of M' with a Next <li> (no link); the page addresses (?p=2, given by <link rel=next>) show page 1's products again (a few sponsored ones change), so pages are turned with the Next button ('pagination': 'buttons'). Product pages carry a JSON-LD Product with one photo; the full gallery, MRP and sizes are in window.__myx.pdpData (read by the myntra adapter). A few pages the user opens, never a bulk crawl.",
+  "site": {
+    "name": "myntra.com",
+    "startUrls": ["https://www.myntra.com/men-tshirts"],
+    "allowedHosts": ["www.myntra.com", "myntra.com"],
+    "platform": "myntra",
+    "pagination": "buttons",
+    "productUrlPatterns": ["^https://www\\.myntra\\.com/.+/\\d+/buy(?:[?#].*)?$"],
+    "excludeUrlPatterns": ["/login", "/checkout", "/wishlist", "/my/", "/shop/"],
+    "selectors": {
+      "productList": "li.product-base",
+      "productLinks": "li.product-base a[href*='/buy']"
+    }
+  },
+  "limits": { "maxProducts": 150, "maxPages": 3, "maxDepth": 1, "maxRequests": 200, "maxImagesPerProduct": 10 },
+  "politeness": { "requestDelayMs": 4000, "jitterMs": 2000, "concurrency": 1, "respectRobots": true, "timeoutMs": 30000 },
+  "retry": { "maxRetries": 1, "backoffMs": 10000, "maxBackoffMs": 60000, "stopOn403After": 1, "stopOn429After": 1 },
+  "images": { "download": true, "upgradeThumbnails": false, "genericScan": false, "excludePatterns": [], "minBytes": 4096 },
+  "render": { "mode": "browser", "waitMs": 2500, "scrollRounds": 0, "loadMoreMaxClicks": 0 },
+  "output": { "dir": "output", "checkpointEvery": 10 }
+}

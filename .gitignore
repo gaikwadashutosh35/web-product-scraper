@@ -1,0 +1,26 @@
+# Public repo = the Chrome extension and the code it builds from. Everything else stays local.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/vitest.config.ts
+!/extension/
+!/src/
+!/configs/
+!/test/
+
+node_modules/
+dist/
+*.zip
+*.log
+.env
+.env.*
+.wrangler/
+
+# need files kept private (docs/quality baseline, ai-worker)
+/test/quality.test.ts
+/test/review-summary.test.ts
+/test/review-summary.live.test.ts

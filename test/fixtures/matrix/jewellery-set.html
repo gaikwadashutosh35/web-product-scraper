@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Synthetic independent jewellery store product (Phase 6 fixture library). Scenarios: JSON-LD without a SKU
+     (missing SKU must stay empty, never guessed), USD price, <picture><source srcset> gallery with ?width= size
+     variants, a YouTube video, "Complete the look" recommendations with their own JSON-LD-free cards. -->
+<title>Bridal Polki Necklace Set — Meera Fine Jewels</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Bridal Polki Necklace Set",
+  "brand": "Meera Fine Jewels",
+  "description": "Uncut polki necklace with matching earrings in 22k gold finish.",
+  "image": "https://meerajewels.example/media/catalog/polki-set-1.jpg",
+  "offers": {"@type": "Offer", "price": 1290, "priceCurrency": "USD"}
+}
+</script>
+<meta property="og:image" content="https://meerajewels.example/media/catalog/polki-set-1.jpg?width=600">
+</head>
+<body>
+<main>
+  <article class="product-detail">
+    <div class="product-gallery">
+      <picture><source srcset="https://meerajewels.example/media/catalog/polki-set-1.jpg?width=800 800w, https://meerajewels.example/media/catalog/polki-set-1.jpg?width=1600 1600w" type="image/jpeg"><img src="https://meerajewels.example/media/catalog/polki-set-1.jpg?width=400" alt="Bridal Polki Necklace Set" width="400" height="400"></picture>
+      <picture><source srcset="https://meerajewels.example/media/catalog/polki-set-2.jpg?width=800 800w, https://meerajewels.example/media/catalog/polki-set-2.jpg?width=1600 1600w" type="image/jpeg"><img src="https://meerajewels.example/media/catalog/polki-set-2.jpg?width=400" alt="Bridal Polki Necklace Set earrings" width="400" height="400"></picture>
+      <picture><source srcset="https://meerajewels.example/media/catalog/polki-set-3.jpg?width=800 800w, https://meerajewels.example/media/catalog/polki-set-3.jpg?width=1600 1600w" type="image/jpeg"><img src="https://meerajewels.example/media/catalog/polki-set-3.jpg?width=400" alt="Bridal Polki Necklace Set worn" width="400" height="400"></picture>
+    </div>
+    <h1>Bridal Polki Necklace Set</h1>
+    <div class="price">$1,290.00</div>
+    <iframe src="https://www.youtube.com/embed/abc123XYZ" title="Polki set video"></iframe>
+  </article>
+  <section class="related" aria-label="Complete the look">
+    <h2>Complete the look</h2>
+    <div class="card"><a href="/products/polki-maang-tikka"><img src="https://meerajewels.example/media/catalog/maang-tikka-1.jpg?width=400" alt="Polki Maang Tikka"></a><span>$240.00</span></div>
+  </section>
+</main>
+</body>
+</html>

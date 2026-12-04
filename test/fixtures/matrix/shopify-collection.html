@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Synthetic Shopify collection (Phase 6 fixture library). Scenarios: JSON-LD ItemList, lazy images (data-src),
+     srcset, sale + MRP on cards, pagination (rel=next), a "recently viewed" drawer that must not add products.
+     The collection feed (/products.json) is not reachable offline, so the cards are what is read. -->
+<title>Earrings – Aurum Jewels</title>
+<script>window.Shopify = window.Shopify || {}; Shopify.shop = "aurum-jewels.myshopify.com"; Shopify.theme = {"name":"Dawn"};</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "url": "https://aurum-jewels.example/products/pearl-drop-earrings"},
+    {"@type": "ListItem", "position": 2, "url": "https://aurum-jewels.example/products/gold-hoop-earrings"},
+    {"@type": "ListItem", "position": 3, "url": "https://aurum-jewels.example/products/ruby-stud-earrings"},
+    {"@type": "ListItem", "position": 4, "url": "https://aurum-jewels.example/products/emerald-jhumka"}
+  ]
+}
+</script>
+<link rel="next" href="/collections/earrings?page=2">
+</head>
+<body class="template-collection">
+<header><a href="/"><img src="//aurum-jewels.example/cdn/shop/files/aurum-logo.png?v=1&width=160" alt="Aurum Jewels logo"></a></header>
+<main id="MainContent">
+  <h1>Earrings</h1>
+  <ul id="product-grid" class="grid product-grid">
+    <li class="grid__item"><div class="card-wrapper product-card-wrapper">
+      <a href="/products/pearl-drop-earrings" class="full-unstyled-link"><img class="lazyload" data-src="//aurum-jewels.example/cdn/shop/files/pearl-drop-1.jpg?v=1700000000&width=533" alt="Pearl Drop Earrings" width="533" height="533"></a>
+      <h3 class="card__heading"><a href="/products/pearl-drop-earrings">Pearl Drop Earrings</a></h3>
+      <div class="price price--on-sale"><span class="price-item price-item--sale">₹2,499.00</span> <s class="price-item price-item--regular">₹3,299.00</s></div>
+    </div></li>
+    <li class="grid__item"><div class="card-wrapper product-card-wrapper">
+      <a href="/products/gold-hoop-earrings" class="full-unstyled-link"><img srcset="//aurum-jewels.example/cdn/shop/files/gold-hoop-1.jpg?v=1&width=360 360w, //aurum-jewels.example/cdn/shop/files/gold-hoop-1.jpg?v=1&width=720 720w" src="//aurum-jewels.example/cdn/shop/files/gold-hoop-1.jpg?v=1&width=360" alt="Gold Hoop Earrings"></a>
+      <h3 class="card__heading"><a href="/products/gold-hoop-earrings">Gold Hoop Earrings</a></h3>
+      <div class="price"><span class="price-item price-item--regular">₹1,899.00</span></div>
+    </div></li>
+    <li class="grid__item"><div class="card-wrapper product-card-wrapper">
+      <a href="/products/ruby-stud-earrings" class="full-unstyled-link"><img src="//aurum-jewels.example/cdn/shop/files/ruby-stud-1.jpg?v=1&width=533" alt="Ruby Stud Earrings"></a>
+      <h3 class="card__heading"><a href="/products/ruby-stud-earrings">Ruby Stud Earrings</a></h3>
+      <div class="price price--on-sale"><span class="price-item price-item--sale">₹3,499.00</span> <s class="price-item price-item--regular">₹4,199.00</s></div>
+    </div></li>
+    <li class="grid__item"><div class="card-wrapper product-card-wrapper">
+      <a href="/products/emerald-jhumka" class="full-unstyled-link"><img src="//aurum-jewels.example/cdn/shop/files/emerald-jhumka-1.jpg?v=1&width=533" alt="Emerald Jhumka"></a>
+      <h3 class="card__heading"><a href="/products/emerald-jhumka">Emerald Jhumka</a></h3>
+      <div class="price"><span class="price-item price-item--regular">₹5,250.00</span></div>
+    </div></li>
+  </ul>
+  <nav class="pagination"><a href="/collections/earrings?page=2" rel="next" aria-label="Next page">›</a></nav>
+</main>
+<aside class="drawer" id="recently-viewed"><h2>Recently viewed</h2>
+  <a href="/products/diamond-solitaire-ring"><img src="//aurum-jewels.example/cdn/shop/files/solitaire-1.jpg?v=1&width=160" alt="Diamond Solitaire Ring"></a>
+</aside>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "$comment": "amazon, every country domain (.in, .com, .co.uk …): the URL patterns below and the family rule in extension/src/siteConfigs.ts match any amazon.<tld>, and the panel uses the page's own host as the allowed host. Inspected 2026-09-16 on a search page (/s?k=…) and a product page (/dp/ASIN). No JSON-LD or og:type on product pages, so everything comes from selectors: #productTitle, the deal price in #corePrice_feature_div (the .a-offscreen inside #corePriceDisplay_desktop is the struck-out MRP), product facts as description, the thumbnail strip as gallery (40 px thumbs; the upgrade rule strips Amazon's ._SS40_ size token). Search results: up to 60 cards per page, sponsored ones (/sspa/click links) excluded; each card also carries the struck-out M.R.P, read as mrp; next page via a.s-pagination-next. Amazon's conditions of use forbid automated access: keep this to a handful of pages the user opens, never a bulk crawl. Prices and layout ids change often; re-inspect when fields come back empty.",
+  "site": {
+    "name": "amazon",
+    "startUrls": ["https://www.amazon.in/s?k=mangalsutra"],
+    "allowedHosts": ["www.amazon.in", "amazon.in"],
+    "platform": "generic",
+    "productUrlPatterns": ["^https://(?:www\\.)?amazon\\.[a-z][a-z.]{1,6}/(?:[^/?#]+/)?dp/[A-Z0-9]{10}"],
+    "listingUrlPatterns": ["^https://(?:www\\.)?amazon\\.[a-z][a-z.]{1,6}/s\\?", "^https://(?:www\\.)?amazon\\.[a-z][a-z.]{1,6}/s/", "^https://(?:www\\.)?amazon\\.[a-z][a-z.]{1,6}/[^?#]*/b/", "^https://(?:www\\.)?amazon\\.[a-z][a-z.]{1,6}/[^?#]*/s\\?"],
+    "excludeUrlPatterns": ["/sspa/click", "/gp/", "/ap/", "/hz/", "/customer-reviews", "#customerReviews", "/product-reviews/", "/stores/", "/cart", "/wishlist", "ref=sr_pg_"],
+    "extraTrackingParams": ["ref", "ref_", "dib", "dib_tag", "qid", "sr", "sprefix", "crid", "th", "psc", "keywords", "pd_rd_r", "pd_rd_w", "pd_rd_wg", "pf_rd_p", "pf_rd_r", "content-id"],
+    "keepParams": ["k", "page", "i", "rh"],
+    "productIdentityIgnoredParams": ["th", "psc", "ref", "ref_", "keywords", "qid", "sr", "dib", "dib_tag"],
+    "selectors": {
+      "productList": "div[data-component-type='s-search-result']",
+      "productLinks": "div[data-component-type='s-search-result'] a.a-link-normal.s-no-outline[href*='/dp/']",
+      "nextPage": "a.s-pagination-next",
+      "name": "#productTitle",
+      "brand": "#bylineInfo",
+      "sku": "input#ASIN",
+      "price": "#corePrice_feature_div .a-price .a-offscreen",
+      "mrp": ".basisPrice .a-offscreen",
+      "description": "#productFactsDesktopExpander, #feature-bullets, #productDescription",
+      "category": "#wayfinding-breadcrumbs_feature_div",
+      "rating": "#acrPopover",
+      "reviewCount": "#acrCustomerReviewText",
+      "gallery": "#altImages",
+      "galleryImages": "#altImages li.imageThumbnail img"
+    }
+  },
+  "limits": { "maxProducts": 60, "maxPages": 3, "maxDepth": 1, "maxRequests": 120, "maxImagesPerProduct": 10 },
+  "politeness": { "requestDelayMs": 5000, "jitterMs": 3000, "concurrency": 1, "respectRobots": true, "timeoutMs": 30000 },
+  "retry": { "maxRetries": 1, "backoffMs": 10000, "maxBackoffMs": 60000, "stopOn403After": 1, "stopOn429After": 1 },
+  "images": { "download": true, "upgradeThumbnails": true, "genericScan": false, "excludePatterns": ["/images/G/", "/images/S/", "sprite", "transparent-pixel", "play-button", "_PKmb-play-button"], "minBytes": 4096 },
+  "render": { "mode": "browser", "waitMs": 2500, "scrollRounds": 1, "loadMoreMaxClicks": 0 },
+  "output": { "dir": "output", "checkpointEvery": 10 }
+}

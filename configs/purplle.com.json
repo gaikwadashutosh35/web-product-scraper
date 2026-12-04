@@ -1,0 +1,22 @@
+{
+  "$comment": "purplle.com — inspected 2026-10-26 on /search?q=lipstick and a /product/<slug> product page. The listing's JSON-LD ItemList names 24 products as /<slug>, which opens a general page; the cards link /product/<slug> (the reader matches the two by the slug). Only 8 cards show their content at first, the other 16 when the page is scrolled, so the panel scrolls once before reading. Product pages carry a JSON-LD Product (name, brand, price, photos).",
+  "site": {
+    "name": "purplle.com",
+    "startUrls": [
+      "https://www.purplle.com/search?q=lipstick"
+    ],
+    "allowedHosts": [
+      "www.purplle.com",
+      "purplle.com"
+    ],
+    "productUrlPatterns": [
+      "^https://www\\.purplle\\.com/product/[^/?#]+"
+    ],
+    "listingUrlPatterns": [
+      "^https://www\\.purplle\\.com/search\\?"
+    ]
+  },
+  "render": {
+    "readScrollRounds": 1
+  }
+}

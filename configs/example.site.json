@@ -1,0 +1,33 @@
+{
+  "$comment": "Template site configuration. Copy to configs/<site>.json, run `jewellery-scraper inspect <url>` and fill selectors from what you observe. Never guess selectors.",
+  "site": {
+    "name": "example-jewellers",
+    "startUrls": ["https://www.example.com/collections/all"],
+    "allowedHosts": ["example.com"],
+    "platform": "auto",
+    "productUrlPatterns": [],
+    "listingUrlPatterns": [],
+    "excludeUrlPatterns": ["/account", "/cart", "/checkout", "/login", "/blogs?/"],
+    "extraTrackingParams": [],
+    "keepParams": ["page"],
+    "productIdentityIgnoredParams": ["variant", "view", "sort", "sort_by", "page"],
+    "selectors": {
+      "productLinks": "",
+      "nextPage": "",
+      "name": "",
+      "sku": "",
+      "price": "",
+      "description": "",
+      "category": "",
+      "gallery": "",
+      "galleryImages": ""
+    },
+    "shopify": { "useProductJsonEndpoint": true }
+  },
+  "limits": { "maxProducts": 200, "maxPages": 500, "maxDepth": 3, "maxRequests": 3000, "maxImagesPerProduct": 12 },
+  "politeness": { "requestDelayMs": 1500, "jitterMs": 500, "concurrency": 1, "respectRobots": true, "timeoutMs": 30000 },
+  "retry": { "maxRetries": 3, "backoffMs": 2000, "maxBackoffMs": 60000, "stopOn403After": 3, "stopOn429After": 5 },
+  "images": { "download": true, "upgradeThumbnails": true, "excludePatterns": [], "minBytes": 1024 },
+  "render": { "mode": "http", "waitMs": 1500, "scrollRounds": 0, "loadMoreMaxClicks": 20 },
+  "output": { "dir": "output", "checkpointEvery": 25 }
+}

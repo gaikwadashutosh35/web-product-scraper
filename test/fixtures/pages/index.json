@@ -1,0 +1,42 @@
+{
+  "amazon-listing": {
+    "url": "https://www.amazon.in/s?k=mangalsutra",
+    "bytes": 1871000,
+    "original_bytes": 2274670
+  },
+  "amazon-product": {
+    "url": "https://www.amazon.in/MEENAZ-Mangalsutra-Gold-Stylish-Black/dp/B0BMXPKG62",
+    "bytes": 994241,
+    "original_bytes": 1845077
+  },
+  "flipkart-listing": {
+    "url": "https://www.flipkart.com/search?q=mangalsutra",
+    "bytes": 167171,
+    "original_bytes": 425101
+  },
+  "flipkart-product": {
+    "url": "https://www.flipkart.com/bhanu-diam-brass-mangalsutra/p/itmb55e911afc6c6?pid=MNGH3Z6Y4NHGMUEB",
+    "bytes": 364388,
+    "original_bytes": 882934
+  },
+  "flipkart-mobiles": {
+    "url": "https://www.flipkart.com/search?q=mobiles",
+    "bytes": 129148,
+    "original_bytes": 227980
+  },
+  "decathlon-listing": {
+    "url": "https://www.decathlon.in/search?query=jacket",
+    "bytes": 337204,
+    "original_bytes": 637982
+  },
+  "decathlon-product": {
+    "url": "https://www.decathlon.in/p/8772946/men-s-mountain-hiking-fleece-jacket-mh100-half-zip-grey",
+    "bytes": 98759,
+    "original_bytes": 195012
+  },
+  "decathlon-in-product-bundle": {
+    "url": "https://www.decathlon.in/p/8515627/cycle-water-bottle-750ml-yellow",
+    "bytes": 126907,
+    "note": "rendered page saved 2026-10-20 by the 1.9.0 live check (scripts and styles removed): the \"frequently bought together\" bundle shows Rs 597 with Rs 1,097 struck out; the product is Rs 99, MRP Rs 199"
+  }
+}

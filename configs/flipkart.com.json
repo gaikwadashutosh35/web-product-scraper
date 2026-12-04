@@ -1,0 +1,33 @@
+{
+  "$comment": "flipkart.com — inspected 2026-09-16 on /search?q=… and a /p/itm… product page. Product pages carry JSON-LD Product (name, sku, price, currency, category, description) plus og tags, and the HTML holds only the currently shown gallery image (the other angles load on hover), so the extension gets 1–2 images per product; the 80×80 thumbnails on the page are the 'similar products' strip and are deliberately not selected. Flipkart CDN sizes below 832 are upgraded to /image/832/832/. Search pages are JavaScript-rendered with obfuscated class names; cards give product links only (40 per page, detail comes from the product pages) and the next page is the link whose text is 'Next'. Flipkart's terms forbid automated access: a few pages the user opens, never a bulk crawl.",
+  "site": {
+    "name": "flipkart.com",
+    "startUrls": ["https://www.flipkart.com/search?q=mangalsutra"],
+    "allowedHosts": ["www.flipkart.com", "flipkart.com"],
+    "platform": "flipkart",
+    "productUrlPatterns": ["^https://www\\.flipkart\\.com/[^/?#]+/p/itm[a-z0-9]+"],
+    "listingUrlPatterns": ["^https://www\\.flipkart\\.com/search\\?", "^https://www\\.flipkart\\.com/[^?#]+/pr\\?"],
+    "excludeUrlPatterns": ["/account", "/viewcart", "/wishlist", "/product-reviews/", "/all-categories", "/helpcentre", "/plus"],
+    "extraTrackingParams": ["lid", "marketplace", "q", "store", "srno", "otracker", "otracker1", "fm", "iid", "ppt", "ppn", "ssid", "qH", "ov_redirect", "spotlightTagId", "cmpid", "affid", "affExtParam1", "affExtParam2"],
+    "keepParams": ["pid", "page", "sid"],
+    "productIdentityIgnoredParams": ["lid", "marketplace", "q", "store", "srno", "otracker", "fm", "iid", "ppt", "ppn", "ssid", "qH", "ov_redirect", "page"],
+    "selectors": {
+      "productList": "div[data-id]",
+      "productLinks": "a[href*='/p/itm']",
+      "nextPage": "a[href*='page=']:contains('Next'), nav a[href*='page=']:last-of-type",
+      "name": "",
+      "sku": "",
+      "price": "",
+      "description": "",
+      "category": "",
+      "gallery": "",
+      "galleryImages": "img[src*='rukminim'][src*='/image/800/'], img[src*='rukminim'][src*='/image/416/']"
+    }
+  },
+  "limits": { "maxProducts": 80, "maxPages": 3, "maxDepth": 1, "maxRequests": 200, "maxImagesPerProduct": 8 },
+  "politeness": { "requestDelayMs": 4000, "jitterMs": 2000, "concurrency": 1, "respectRobots": true, "timeoutMs": 30000 },
+  "retry": { "maxRetries": 1, "backoffMs": 10000, "maxBackoffMs": 60000, "stopOn403After": 1, "stopOn429After": 1 },
+  "images": { "download": true, "upgradeThumbnails": true, "genericScan": false, "excludePatterns": ["/promos/", "/fk-p-", "flixcart.com/www/", "/badge", "/image/24/24/", "/image/32/32/", "/image/48/48/"], "minBytes": 4096 },
+  "render": { "mode": "browser", "waitMs": 2500, "scrollRounds": 2, "loadMoreMaxClicks": 0 },
+  "output": { "dir": "output", "checkpointEvery": 10 }
+}

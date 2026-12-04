@@ -1,0 +1,16 @@
+{
+  "$comment": "thesouledstore.com — inspected 2026-10-26 on /men/t-shirts and a /product/<slug> product page. Listings are drawn by a script after loading, plain <div> cards (div.productlist, 24 per screen) linking /product/<slug>. Product pages have no JSON-LD Product: the name comes from the title ('Buy … Online'), the price from the page.",
+  "site": {
+    "name": "thesouledstore.com",
+    "startUrls": [
+      "https://www.thesouledstore.com/men/t-shirts"
+    ],
+    "allowedHosts": [
+      "www.thesouledstore.com",
+      "thesouledstore.com"
+    ],
+    "productUrlPatterns": [
+      "^https://www\\.thesouledstore\\.com/product/[^/?#]+"
+    ]
+  }
+}
