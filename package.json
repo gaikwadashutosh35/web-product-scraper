@@ -19,7 +19,6 @@
     "test:watch": "vitest",
     "build:extension": "node extension/build.mjs",
     "typecheck:extension": "tsc -p extension/tsconfig.json",
-    "quality": "tsx test/quality/report.ts",
     "e2e": "node extension/e2e/run-all.cjs",
     "e2e:perf": "node extension/e2e/perf-run.cjs"
   },
